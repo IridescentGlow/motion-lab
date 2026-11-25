@@ -1,0 +1,93 @@
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+
+:root {
+  --porcelain: #eef1f0;
+  --ink: #1c2140;
+  --ultramarine: #2f4bff;
+  --mist: #c9d0d6;
+  --ink-soft: #4a4f6a;
+
+  --font: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.25rem);
+  --step-5: clamp(3rem, 1.6rem + 7vw, 8.5rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--porcelain);
+  font-optical-sizing: auto;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ultramarine);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Small "back to the lab" bar shared by every demo page. */
+.lab-bar {
+  position: fixed;
+  inset: auto var(--gutter) 1rem auto;
+  z-index: 50;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.lab-bar a {
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--porcelain);
+  text-decoration: none;
+}
+
+.lab-bar a:hover {
+  background: var(--ultramarine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

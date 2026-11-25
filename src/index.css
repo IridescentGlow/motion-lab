@@ -1,0 +1,136 @@
+@import "./base.css";
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.25rem var(--gutter);
+}
+
+.name {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hire {
+  text-underline-offset: 0.2em;
+}
+
+.intro {
+  padding: clamp(3rem, 10vh, 8rem) var(--gutter) clamp(3rem, 8vh, 6rem);
+}
+
+.headline {
+  margin: 0;
+  font-size: var(--step-5);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  font-weight: 760;
+  font-stretch: 78%;
+}
+
+.headline .line {
+  display: block;
+}
+
+.lede {
+  max-width: 34em;
+  margin: 2.5rem 0 0;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.demo {
+  border-bottom: 2px solid var(--ink);
+}
+
+.demo a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 1.75rem var(--gutter);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+/* The demo's own colour rises from the bottom edge when the row is pointed at or focused. */
+.demo a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--swatch);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.demo a:hover::before,
+.demo a:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.demo a:hover,
+.demo a:focus-visible {
+  color: var(--porcelain);
+}
+
+.demo a:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--porcelain);
+}
+
+.demo-name {
+  font-size: var(--step-2);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.demo-price {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.foot {
+  padding: clamp(3rem, 8vh, 6rem) var(--gutter) 4rem;
+}
+
+.foot p {
+  margin: 0 0 1rem;
+  font-size: var(--step-1);
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+}
+
+.links a {
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 760px) {
+  .demo a {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-price {
+    white-space: normal;
+  }
+}
