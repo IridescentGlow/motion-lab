@@ -1,0 +1,182 @@
+@import "../../src/base.css";
+
+body {
+  background: #1f3b2d;
+  color: #e8efe6;
+}
+
+.opening,
+.closing {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 4rem var(--gutter);
+}
+
+.brand {
+  margin: 0 0 1.5rem;
+  font-weight: 700;
+}
+
+.opening h1,
+.closing h2 {
+  margin: 0;
+  font-size: var(--step-5);
+  line-height: 0.92;
+  font-weight: 780;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+
+.opening-text,
+.closing p {
+  max-width: 32em;
+  margin: 2rem 0 0;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.closing p.concept {
+  font-size: var(--step-0);
+  opacity: 0.65;
+}
+
+/* The pinned stage: one screen tall, the track moves sideways inside it. */
+.origins {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+
+.panel {
+  position: relative;
+  flex: 0 0 100vw;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.contour {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contour path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.panel-body {
+  position: relative;
+  display: grid;
+  align-content: end;
+  height: 100%;
+  padding: 4rem var(--gutter) 7rem;
+}
+
+.region {
+  margin: 0;
+  font-size: clamp(3.5rem, 1rem + 12vw, 13rem);
+  line-height: 0.85;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.03em;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin: 2rem 0 0;
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.note {
+  max-width: 30em;
+  margin: 1.5rem 0 0;
+  opacity: 0.85;
+}
+
+/* Where you are in the journey: the fill grows as the track moves. */
+.meter {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 4.5rem;
+  height: 2px;
+  background: rgb(255 255 255 / 0.25);
+  color: inherit;
+}
+
+.meter-fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.meter ol {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+/* Without motion the regions simply stack, one screen each. */
+.no-motion .origins {
+  height: auto;
+}
+
+.no-motion .track {
+  display: block;
+  width: auto;
+}
+
+.no-motion .panel {
+  min-height: 100svh;
+}
+
+.no-motion .meter {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .panel-body {
+    padding-bottom: 8rem;
+  }
+
+  .facts {
+    gap: 0.75rem 1.75rem;
+  }
+
+  .meter ol {
+    font-size: 0.7rem;
+  }
+}

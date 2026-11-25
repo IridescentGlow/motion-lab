@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: page("index.html"),
+        coffeeOrigins: page("demos/coffee-origins/index.html"),
       },
     },
   },

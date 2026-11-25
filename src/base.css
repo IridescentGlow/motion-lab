@@ -63,7 +63,7 @@ a {
 /* Small "back to the lab" bar shared by every demo page. */
 .lab-bar {
   position: fixed;
-  inset: auto var(--gutter) 1rem auto;
+  inset: 1rem var(--gutter) auto auto;
   z-index: 50;
   display: flex;
   gap: 0.5rem;
