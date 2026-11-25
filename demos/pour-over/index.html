@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Pour-over in 3D | Motion Lab</title>
+    <meta name="description" content="A three.js product model that turns as you scroll, with a note at each angle. Built with GSAP ScrollTrigger and Lenis." />
+    <link rel="stylesheet" href="./pour-over.css" />
+  </head>
+  <body>
+    <main>
+      <section class="opening">
+        <p class="brand">Tula Ceramics</p>
+        <h1>Slow coffee, in one piece of clay.</h1>
+        <p class="opening-text">The Tula pour-over is thrown and glazed by hand. Scroll to turn it over.</p>
+      </section>
+
+      <section class="stage" aria-label="The pour-over, turning">
+        <canvas class="model" aria-hidden="true"></canvas>
+        <ol class="notes">
+          <li class="note is-current">
+            <h2>A 60° cone</h2>
+            <p>Water runs down the steep walls and through the centre, so the cup stays clean and bright.</p>
+          </li>
+          <li class="note">
+            <h2>One wide hole</h2>
+            <p>Nothing holds the water back. Pour slowly for a fuller cup, quickly for a lighter one.</p>
+          </li>
+          <li class="note">
+            <h2>A flange for any mug</h2>
+            <p>The wide base sits steady on cups and carafes from 6 to 10 cm across.</p>
+          </li>
+        </ol>
+        <p class="hint" aria-hidden="true">Scroll</p>
+      </section>
+
+      <section class="closing">
+        <h2>Charcoal glaze, made to order.</h2>
+        <p>Each one takes about three weeks from wheel to kiln.</p>
+        <p class="concept">
+          Tula Ceramics is a fictional brand. This page is a demo of a scroll-driven 3D product section by
+          Dagim Kassa: the model is built in code with three.js, and GSAP ScrollTrigger turns it.
+        </p>
+      </section>
+    </main>
+
+    <nav class="lab-bar" aria-label="Motion lab">
+      <a href="/">Back to the lab</a>
+      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/pour-over">Code</a>
+    </nav>
+
+    <script type="module" src="./pour-over.js"></script>
+  </body>
+</html>

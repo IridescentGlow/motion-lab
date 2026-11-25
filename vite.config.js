@@ -6,10 +6,13 @@ const page = (path) => resolve(import.meta.dirname, path);
 
 export default defineConfig({
   build: {
+    // three.js alone is about 540 kB before gzip; the 3D demo needs it.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       input: {
         index: page("index.html"),
         coffeeOrigins: page("demos/coffee-origins/index.html"),
+        pourOver: page("demos/pour-over/index.html"),
       },
     },
   },
