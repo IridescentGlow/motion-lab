@@ -13,6 +13,7 @@ export default defineConfig({
         index: page("index.html"),
         coffeeOrigins: page("demos/coffee-origins/index.html"),
         pourOver: page("demos/pour-over/index.html"),
+        festivalType: page("demos/festival-type/index.html"),
       },
     },
   },

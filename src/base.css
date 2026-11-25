@@ -76,6 +76,7 @@ a {
   background: var(--ink);
   color: var(--porcelain);
   text-decoration: none;
+  box-shadow: 0 0 0 1px rgb(238 241 240 / 0.4);
 }
 
 .lab-bar a:hover {

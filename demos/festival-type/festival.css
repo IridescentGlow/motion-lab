@@ -1,0 +1,126 @@
+@import "../../src/base.css";
+
+/* The title lines slide past the edges on scroll; clip them rather than
+   letting the page scroll sideways. */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--ultramarine);
+  color: var(--porcelain);
+}
+
+/* Every letter reads its width and weight from two custom properties,
+   which the script animates per character. */
+.title .char,
+.act-name .char {
+  font-stretch: calc(var(--wd, 100) * 1%);
+  font-weight: var(--wt, 800);
+}
+
+.poster {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 5rem var(--gutter) 3rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(5rem, 0.5rem + 24vw, 19rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.title-line:nth-child(2) {
+  text-align: right;
+}
+
+.when {
+  margin: 2.5rem 0 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.ticker {
+  padding: 1.25rem 0;
+  border-block: 2px solid var(--porcelain);
+  overflow: hidden;
+}
+
+.ticker-row {
+  margin: 0;
+  white-space: nowrap;
+  font-size: var(--step-2);
+  font-weight: 700;
+  font-stretch: 80%;
+  will-change: transform;
+}
+
+.lineup {
+  padding: clamp(4rem, 12vh, 9rem) var(--gutter);
+  background: var(--ink);
+}
+
+.lineup-title {
+  margin: 0 0 2rem;
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.acts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgb(238 241 240 / 0.25);
+}
+
+.act-name {
+  font-size: clamp(2.2rem, 0.8rem + 6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.act-night {
+  font-size: var(--step-1);
+  opacity: 0.7;
+}
+
+.closing {
+  min-height: 80svh;
+  display: grid;
+  align-content: center;
+  padding: 4rem var(--gutter);
+}
+
+.closing h2 {
+  max-width: 10em;
+  margin: 0;
+  font-size: var(--step-5);
+  line-height: 0.92;
+  font-weight: 800;
+  font-stretch: 75%;
+}
+
+.concept {
+  max-width: 32em;
+  margin: 2rem 0 0;
+  opacity: 0.8;
+}

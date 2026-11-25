@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Festival Poster | Motion Lab</title>
+    <meta name="description" content="Kinetic type on scroll: variable-font width and weight driven by GSAP ScrollTrigger and SplitText." />
+    <link rel="stylesheet" href="./festival.css" />
+  </head>
+  <body>
+    <main>
+      <section class="poster">
+        <h1 class="title">
+          <span class="title-line">Shega</span>
+          <span class="title-line">Sound</span>
+          <span class="title-line">Week</span>
+        </h1>
+        <p class="when">12–15 February, four nights in Addis Ababa</p>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <p class="ticker-row">Four nights of jazz, brass and dub. Four nights of jazz, brass and dub. Four nights of jazz, brass and dub. </p>
+      </div>
+
+      <section class="lineup" aria-labelledby="lineup-title">
+        <h2 id="lineup-title" class="lineup-title">Playing</h2>
+        <ul class="acts">
+          <li class="act"><span class="act-name">Bole Brass Choir</span><span class="act-night">Thursday</span></li>
+          <li class="act"><span class="act-name">The Lideta Five</span><span class="act-night">Thursday</span></li>
+          <li class="act"><span class="act-name">Gelila and the Night Bus</span><span class="act-night">Friday</span></li>
+          <li class="act"><span class="act-name">Mercato Dub Orchestra</span><span class="act-night">Saturday</span></li>
+          <li class="act"><span class="act-name">Ayu, solo piano</span><span class="act-night">Sunday</span></li>
+        </ul>
+      </section>
+
+      <section class="closing">
+        <h2>Tickets open 5 January.</h2>
+        <p class="concept">
+          Shega Sound Week and its acts are fictional. This page is a demo of kinetic type on scroll by
+          Dagim Kassa: one variable font, with its width and weight driven by GSAP ScrollTrigger and SplitText.
+        </p>
+      </section>
+    </main>
+
+    <nav class="lab-bar" aria-label="Motion lab">
+      <a href="/">Back to the lab</a>
+      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/festival-type">Code</a>
+    </nav>
+
+    <script type="module" src="./festival.js"></script>
+  </body>
+</html>
