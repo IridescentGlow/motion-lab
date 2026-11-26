@@ -7,7 +7,7 @@
   --mist: #c9d0d6;
   --ink-soft: #4a4f6a;
 
-  --font: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font: "Bricolage Grotesque Variable", ui-sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.25rem);
