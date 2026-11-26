@@ -1,0 +1,196 @@
+@import "../../src/base.css";
+
+body {
+  --teal: #0f3d3e;
+  --lilac: #c9b6ff;
+  background: var(--teal);
+  color: var(--porcelain);
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "label label"
+    "headline record"
+    "actions record"
+    "concept concept";
+  align-items: center;
+  gap: 1.5rem clamp(1rem, 4vw, 4rem);
+  padding: 4.5rem var(--gutter) 2.5rem;
+}
+
+.label {
+  grid-area: label;
+  margin: 0;
+  font-weight: 700;
+}
+
+.headline {
+  grid-area: headline;
+  margin: 0;
+  font-size: clamp(3rem, 1rem + 7.5vw, 9rem);
+  line-height: 0.92;
+  font-weight: 780;
+  font-stretch: 80%;
+  letter-spacing: -0.02em;
+}
+
+.headline .line {
+  display: block;
+  white-space: nowrap;
+}
+
+.headline .char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.record-wrap {
+  grid-area: record;
+  justify-self: center;
+  width: min(100%, 30rem);
+  perspective: 900px;
+}
+
+.record {
+  width: 100%;
+  height: auto;
+  transform-style: preserve-3d;
+}
+
+.vinyl {
+  fill: #101418;
+}
+
+.grooves circle {
+  fill: none;
+  stroke: #2a3138;
+  stroke-width: 1;
+}
+
+.sleeve-label {
+  fill: var(--lilac);
+}
+
+.label-arc {
+  fill: none;
+}
+
+.label-text {
+  fill: var(--teal);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.spindle {
+  fill: var(--teal);
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-self: start;
+}
+
+.magnet {
+  display: inline-block;
+  padding: 1.1rem 1.6rem;
+  border: 2px solid var(--porcelain);
+  border-radius: 999px;
+  font-weight: 650;
+  text-decoration: none;
+  will-change: transform;
+}
+
+.magnet span {
+  display: inline-block;
+  will-change: transform;
+}
+
+.magnet.primary {
+  background: var(--lilac);
+  border-color: var(--lilac);
+  color: var(--teal);
+}
+
+.magnet:hover {
+  background: var(--porcelain);
+  border-color: var(--porcelain);
+  color: var(--teal);
+}
+
+.concept {
+  grid-area: concept;
+  max-width: 36em;
+  margin: 1rem 0 0;
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+/* The custom cursor only exists for a fine pointer with motion allowed. */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 1.5px solid var(--lilac);
+  border-radius: 50%;
+  pointer-events: none;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    margin 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.cursor-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.has-cursor .cursor {
+  display: grid;
+}
+
+.has-cursor,
+.has-cursor a {
+  cursor: none;
+}
+
+.cursor.is-big {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: var(--lilac);
+}
+
+.cursor.is-big .cursor-label {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: "label" "headline" "record" "actions" "concept";
+  }
+
+  .record-wrap {
+    width: min(78%, 22rem);
+  }
+}

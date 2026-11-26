@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Magnetic Hero | Motion Lab</title>
+    <meta name="description" content="A hero that answers the cursor: magnetic buttons, letters that lean toward the pointer and a record that tilts, built with GSAP quickTo." />
+    <link rel="stylesheet" href="./magnetic.css" />
+  </head>
+  <body>
+    <main class="hero">
+      <p class="label">Kuru Records</p>
+      <h1 class="headline" aria-label="New music from Addis, every Friday.">
+        <span class="line">New music</span>
+        <span class="line">from Addis,</span>
+        <span class="line">every Friday.</span>
+      </h1>
+
+      <div class="record-wrap" data-cursor="Play">
+        <svg class="record" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="196" class="vinyl" />
+          <g class="grooves"></g>
+          <circle cx="200" cy="200" r="70" class="sleeve-label" />
+          <path d="M150 200 A50 50 0 0 1 250 200" class="label-arc" id="arc" />
+          <text class="label-text"><textPath href="#arc" startOffset="50%" text-anchor="middle">KURU 041</textPath></text>
+          <circle cx="200" cy="200" r="6" class="spindle" />
+        </svg>
+      </div>
+
+      <div class="actions">
+        <a class="magnet primary" href="#this-week" data-cursor="Listen"><span>Listen to this week's release</span></a>
+        <a class="magnet" href="#demos" data-cursor="Send"><span>Send us a demo</span></a>
+      </div>
+
+      <p class="concept">
+        Kuru Records is fictional. This page is a demo of cursor-driven motion by Dagim Kassa: GSAP quickTo
+        drives the cursor, the letters, the buttons and the record. On touch screens and with reduced
+        motion the page stays still.
+      </p>
+    </main>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+    <nav class="lab-bar" aria-label="Motion lab">
+      <a href="/">Back to the lab</a>
+      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/magnetic-hero">Code</a>
+    </nav>
+
+    <script type="module" src="./magnetic.js"></script>
+  </body>
+</html>

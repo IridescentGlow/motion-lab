@@ -15,6 +15,7 @@ export default defineConfig({
         pourOver: page("demos/pour-over/index.html"),
         festivalType: page("demos/festival-type/index.html"),
         pageTransitions: page("demos/page-transitions/index.html"),
+        magneticHero: page("demos/magnetic-hero/index.html"),
       },
     },
   },
