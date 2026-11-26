@@ -7,14 +7,16 @@ Small, finished versions of the web effects clients ask for, each on its own pag
 | [Coffee origins](demos/coffee-origins/) | A pinned section that scrolls sideways through four panels, with contour lines that draw themselves | GSAP ScrollTrigger (`containerAnimation`), Lenis, SVG |
 | [Pour-over in 3D](demos/pour-over/) | A product model that turns, tips and swings round with the scroll, with a note at each angle | three.js (`LatheGeometry`, `RoomEnvironment`), GSAP ScrollTrigger |
 | [Festival poster](demos/festival-type/) | Variable-font type whose width and weight follow the scroll, and a ticker that leans into scroll speed | GSAP SplitText and ScrollTrigger, Bricolage Grotesque (variable) |
+| [Page transitions](demos/page-transitions/) | A project card whose drawing grows into its own page and shrinks back; back/forward, Escape and shared links all work | GSAP Flip, History API |
+| [Magnetic hero](demos/magnetic-hero/) | A custom cursor, headline letters and buttons that lean toward the pointer, and a record that tilts | GSAP quickTo and SplitText, SVG |
 
 Every demo:
 
 - works on phones (checked at 390 px wide) as well as desktop;
-- respects `prefers-reduced-motion` with a still, readable layout;
+- respects `prefers-reduced-motion` with a still, readable layout (and pointer effects only run with a mouse);
 - uses no paid plugins or licensed assets (the 3D model is built in code, the font is open source).
 
-The brands on the demo pages (Buna Street Roasters, Tula Ceramics, Shega Sound Week) are fictional.
+The brands on the demo pages (Buna Street Roasters, Tula Ceramics, Shega Sound Week, Gojo Architects, Kuru Records) are fictional.
 
 ## Run it
 
