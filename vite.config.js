@@ -14,6 +14,7 @@ export default defineConfig({
         coffeeOrigins: page("demos/coffee-origins/index.html"),
         pourOver: page("demos/pour-over/index.html"),
         festivalType: page("demos/festival-type/index.html"),
+        pageTransitions: page("demos/page-transitions/index.html"),
       },
     },
   },

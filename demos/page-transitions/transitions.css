@@ -1,0 +1,191 @@
+@import "../../src/base.css";
+
+body {
+  --stone: #e4e6e1;
+  --graphite: #23262b;
+  background: var(--stone);
+  color: var(--graphite);
+}
+
+.masthead {
+  padding: 1.25rem var(--gutter) 0;
+  max-width: 40rem;
+}
+
+@media (max-width: 760px) {
+  .masthead {
+    padding-top: 4.25rem;
+  }
+}
+
+.practice {
+  margin: 0;
+  font-size: var(--step-2);
+  font-weight: 760;
+  font-stretch: 85%;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: #50555d;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin: 0;
+  padding: clamp(2rem, 6vh, 4rem) var(--gutter);
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drawing {
+  margin: 0 0 0.6rem;
+  aspect-ratio: 400 / 260;
+  background: var(--tint);
+  overflow: hidden;
+}
+
+.drawing svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.drawing path,
+.drawing circle {
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing .thin {
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.card:hover .drawing svg,
+.card:focus-visible .drawing svg {
+  transform: scale(1.04);
+}
+
+.card-name {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.card-meta {
+  color: #50555d;
+}
+
+/* The project page: the card's drawing is moved in here and grows to fill the top. */
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: 58svh auto;
+  overflow-y: auto;
+  background: var(--stone);
+}
+
+.detail[hidden] {
+  display: none;
+}
+
+.detail-figure {
+  height: 100%;
+  min-height: 0;
+}
+
+.detail .drawing {
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+}
+
+.detail .drawing svg {
+  transform: none;
+}
+
+.detail-body {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  max-width: 40rem;
+  padding: 1.5rem var(--gutter) 5rem;
+}
+
+.close {
+  justify-self: start;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--graphite);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--graphite);
+  color: var(--stone);
+}
+
+.detail-title {
+  margin: 0;
+  font-size: var(--step-5);
+  line-height: 0.95;
+  font-weight: 780;
+  font-stretch: 78%;
+  letter-spacing: -0.02em;
+}
+
+.detail-title:focus {
+  outline: none;
+}
+
+.detail-text {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+}
+
+.detail-facts dt {
+  font-size: 0.875rem;
+  color: #50555d;
+}
+
+.detail-facts dd {
+  margin: 0.1rem 0 0;
+  font-weight: 650;
+}
+
+.concept {
+  max-width: 34em;
+  margin: 0;
+  padding: 0 var(--gutter) 4rem;
+  color: #50555d;
+}

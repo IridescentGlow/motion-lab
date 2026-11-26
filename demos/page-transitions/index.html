@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Page Transitions | Motion Lab</title>
+    <meta name="description" content="A project card that grows into its own page and shrinks back, built with the GSAP Flip plugin and the History API." />
+    <link rel="stylesheet" href="./transitions.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="practice">Gojo Architects</p>
+      <p class="tagline">Small public buildings in Ethiopia, drawn by hand first.</p>
+    </header>
+
+    <main>
+      <h1 class="visually-hidden">Projects</h1>
+      <ul class="projects">
+        <li class="project" data-slug="entoto-library" style="--tint: #c9d4cb">
+          <button class="card" type="button" aria-controls="detail">
+            <figure class="drawing">
+              <svg viewBox="0 0 400 260" aria-hidden="true">
+                <path d="M20 220 H380" />
+                <path d="M40 220 V120 L200 80 L360 120 V220" />
+                <path d="M40 120 H360" />
+                <path d="M70 120 V220 M100 120 V220 M130 120 V220 M160 120 V220 M190 120 V220 M220 120 V220 M250 120 V220 M280 120 V220 M310 120 V220 M340 120 V220" class="thin" />
+                <path d="M175 220 V170 H225 V220" />
+                <circle cx="352" cy="58" r="16" class="thin" />
+              </svg>
+            </figure>
+            <span class="card-name">Entoto Library</span>
+            <span class="card-meta">Addis Ababa, 2024</span>
+          </button>
+        </li>
+        <li class="project" data-slug="bole-courtyard-house" style="--tint: #d8d0c3">
+          <button class="card" type="button" aria-controls="detail">
+            <figure class="drawing">
+              <svg viewBox="0 0 400 260" aria-hidden="true">
+                <path d="M20 220 H380" />
+                <path d="M40 220 V110 H150 V220" />
+                <path d="M250 220 V90 H360 V220" />
+                <path d="M150 220 V180 H250 V220" class="thin" />
+                <circle cx="200" cy="130" r="38" class="thin" />
+                <path d="M200 168 V220" class="thin" />
+                <path d="M65 140 H125 V175 H65 Z M275 120 H335 V160 H275 Z" class="thin" />
+              </svg>
+            </figure>
+            <span class="card-name">Bole Courtyard House</span>
+            <span class="card-meta">Addis Ababa, 2025</span>
+          </button>
+        </li>
+        <li class="project" data-slug="hawassa-pavilion" style="--tint: #c8d1da">
+          <button class="card" type="button" aria-controls="detail">
+            <figure class="drawing">
+              <svg viewBox="0 0 400 260" aria-hidden="true">
+                <path d="M30 110 L370 96" />
+                <path d="M30 118 L370 104" class="thin" />
+                <path d="M80 116 V200 M160 112 V200 M240 109 V200 M320 106 V200" />
+                <path d="M20 200 H380" />
+                <path d="M40 218 C80 212 120 224 160 218 S240 212 280 218 S350 224 380 218 M20 236 C60 230 100 242 140 236 S220 230 260 236 S340 242 380 236" class="thin" />
+              </svg>
+            </figure>
+            <span class="card-name">Hawassa Lake Pavilion</span>
+            <span class="card-meta">Hawassa, 2026</span>
+          </button>
+        </li>
+      </ul>
+
+      <section id="detail" class="detail" aria-labelledby="detail-title" hidden>
+        <div class="detail-figure"></div>
+        <div class="detail-body">
+          <button class="close" type="button">All projects</button>
+          <h2 id="detail-title" class="detail-title" tabindex="-1"></h2>
+          <p class="detail-text"></p>
+          <dl class="detail-facts"></dl>
+        </div>
+      </section>
+    </main>
+
+    <p class="concept">
+      Gojo Architects and its buildings are fictional. This page is a demo of shared-element page
+      transitions by Dagim Kassa, built with the GSAP Flip plugin and the History API, so the back
+      button and links to a project work too.
+    </p>
+
+    <nav class="lab-bar" aria-label="Motion lab">
+      <a href="/">Back to the lab</a>
+      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/page-transitions">Code</a>
+    </nav>
+
+    <script type="module" src="./transitions.js"></script>
+  </body>
+</html>
