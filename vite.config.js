@@ -11,6 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: page("index.html"),
+        notFound: page("404.html"),
         coffeeOrigins: page("demos/coffee-origins/index.html"),
         pourOver: page("demos/pour-over/index.html"),
         festivalType: page("demos/festival-type/index.html"),
