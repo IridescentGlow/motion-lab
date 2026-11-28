@@ -55,12 +55,23 @@
 .demo a {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
   gap: 0.5rem 2rem;
-  align-items: baseline;
+  align-items: center;
   padding: 1.75rem var(--gutter);
   text-decoration: none;
   isolation: isolate;
+}
+
+/* A still from the demo itself, so the list shows what each effect looks like. */
+.demo-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 252;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--swatch);
 }
 
 /* The demo's own colour rises from the bottom edge when the row is pointed at or focused. */
@@ -128,6 +139,10 @@
 @media (max-width: 760px) {
   .demo a {
     grid-template-columns: 1fr;
+  }
+
+  .demo-thumb {
+    max-width: 22rem;
   }
 
   .demo-price {
