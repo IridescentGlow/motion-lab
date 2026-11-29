@@ -4,6 +4,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 1rem;
   padding: 1.25rem var(--gutter);
 }
 
@@ -13,139 +14,197 @@
 }
 
 .hire {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.hire a,
+.foot a,
+.clip-links a {
   text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
-.intro {
-  padding: clamp(3rem, 10vh, 8rem) var(--gutter) clamp(3rem, 8vh, 6rem);
+.hire a:hover,
+.foot a:hover,
+.clip-links a:hover {
+  color: var(--ultramarine);
 }
 
-.headline {
+/* Two columns: a short index that stays put, and the recordings that scroll past it. */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(15rem, 24rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: 0 var(--gutter);
+}
+
+.index {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100svh;
+  padding-block: clamp(2rem, 8vh, 5rem) 2rem;
+}
+
+.title {
   margin: 0;
-  font-size: var(--step-5);
-  line-height: 0.92;
+  font-size: clamp(2.75rem, 2rem + 3vw, 4.75rem);
+  line-height: 0.95;
   letter-spacing: -0.02em;
   font-weight: 760;
   font-stretch: 78%;
 }
 
-.headline .line {
-  display: block;
-}
-
 .lede {
-  max-width: 34em;
-  margin: 2.5rem 0 0;
-  font-size: var(--step-1);
-  line-height: 1.45;
+  margin: 1.5rem 0 0;
+  max-width: 30em;
   color: var(--ink-soft);
 }
 
-.demo-list {
+.toc ul {
   list-style: none;
-  margin: 0;
+  margin: 2.75rem 0 0;
   padding: 0;
-  border-top: 2px solid var(--ink);
 }
 
-.demo {
-  border-bottom: 2px solid var(--ink);
-}
-
-.demo a {
-  position: relative;
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
-  gap: 0.5rem 2rem;
+/* The name of the recording in view gets heavier, and its colour square slides in. */
+.toc a {
+  display: flex;
   align-items: center;
-  padding: 1.75rem var(--gutter);
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  font-size: var(--step-1);
+  font-weight: 340;
   text-decoration: none;
-  isolation: isolate;
+  transition: font-weight 0.4s ease;
 }
 
-/* A still from the demo itself, so the list shows what each effect looks like. */
-.demo-thumb {
+.toc a::before {
+  content: "";
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 2px;
+  background: var(--swatch);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.toc a:hover,
+.toc a[aria-current="true"] {
+  font-weight: 720;
+}
+
+.toc a[aria-current="true"]::before {
+  transform: scale(1);
+}
+
+.reel {
+  display: grid;
+  gap: clamp(4.5rem, 14vh, 9rem);
+  padding-block: clamp(2rem, 8vh, 5rem) clamp(4rem, 12vh, 8rem);
+}
+
+.clip-frame {
   display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--swatch);
+}
+
+.clip-frame video {
   width: 100%;
   height: auto;
-  aspect-ratio: 480 / 252;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 4px;
-  background: var(--swatch);
 }
 
-/* The demo's own colour rises from the bottom edge when the row is pointed at or focused. */
-.demo a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--swatch);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+.clip-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0.4rem 2rem;
+  margin-top: 1.25rem;
 }
 
-.demo a:hover::before,
-.demo a:focus-visible::before {
-  transform: scaleY(1);
-}
-
-.demo a:hover,
-.demo a:focus-visible {
-  color: var(--porcelain);
-}
-
-.demo a:focus-visible {
-  outline-offset: -6px;
-  outline-color: var(--porcelain);
-}
-
-.demo-name {
+.clip-text h2 {
+  grid-row: span 2;
+  margin: 0;
   font-size: var(--step-2);
   font-weight: 700;
   font-stretch: 85%;
   line-height: 1.1;
 }
 
-.demo-price {
-  white-space: nowrap;
+.clip-what,
+.clip-price,
+.clip-links {
+  margin: 0;
+  max-width: 36em;
+}
+
+.clip-price {
+  grid-column: 2;
   font-weight: 600;
+}
+
+.clip-links {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .foot {
-  padding: clamp(3rem, 8vh, 6rem) var(--gutter) 4rem;
+  padding: clamp(3rem, 8vh, 5rem) var(--gutter) 3.5rem;
+  border-top: 1px solid var(--mist);
 }
 
 .foot p {
-  margin: 0 0 1rem;
+  margin: 0;
+  max-width: 34em;
   font-size: var(--step-1);
 }
 
-.links {
-  list-style: none;
+.foot .foot-more {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  margin: 0;
-  padding: 0;
-  font-weight: 600;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  font-size: var(--step-0);
 }
 
-.links a {
-  text-underline-offset: 0.2em;
-}
-
-@media (max-width: 760px) {
-  .demo a {
-    grid-template-columns: 1fr;
+@media (max-width: 860px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
-  .demo-thumb {
-    max-width: 22rem;
+  .index {
+    position: static;
+    min-height: 0;
+    padding-bottom: 0;
   }
 
-  .demo-price {
-    white-space: normal;
+  /* On one column each recording carries its own heading, so the index list would only repeat them. */
+  .toc {
+    display: none;
+  }
+
+  .reel {
+    padding-top: 3rem;
+  }
+
+  .clip-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clip-text h2 {
+    grid-row: auto;
+  }
+
+  .clip-price,
+  .clip-links {
+    grid-column: 1;
   }
 }

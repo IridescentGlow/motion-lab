@@ -25,79 +25,128 @@
   <body>
     <header class="top">
       <a class="name" href="https://s0larisx.vercel.app">Dagim Kassa</a>
-      <a class="hire" href="https://www.upwork.com/freelancers/~01acc3af874801062a">Hire me on Upwork</a>
+      <nav class="hire" aria-label="Order a piece">
+        <a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a>
+        <a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a>
+        <a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a>
+      </nav>
     </header>
 
-    <main>
-      <section class="intro">
-        <h1 class="headline" aria-label="Scroll and 3D effects, built and working.">
-          <span class="line">Scroll and 3D</span>
-          <span class="line">effects, built</span>
-          <span class="line">and working.</span>
-        </h1>
+    <main class="lab">
+      <div class="index">
+        <h1 class="title">Motion lab</h1>
         <p class="lede">
-          I'm Dagim, a front-end developer in Ethiopia (UTC+3). Each piece below is a small, finished
-          version of something a client can order: open it, scroll it, read the code. I work part-time,
-          under your studio's name if you like, and invoice through PayPal.
+          Five small sites I built to show what scroll and 3D work looks like once it's finished.
+          Each one is something you can order for your own page. I'm Dagim, a front-end developer in
+          Ethiopia (UTC+3). I work part-time, under your studio's name if you like, and invoice through PayPal.
         </p>
-      </section>
+        <nav class="toc" aria-label="Demos">
+          <ul>
+          <li><a href="#coffee-origins" style="--swatch: #1f3b2d">Coffee origins</a></li>
+          <li><a href="#pour-over" style="--swatch: #9fb3bd">Pour-over in 3D</a></li>
+          <li><a href="#festival-type" style="--swatch: #2f4bff">Festival poster</a></li>
+          <li><a href="#page-transitions" style="--swatch: #6f7680">Page transitions</a></li>
+          <li><a href="#magnetic-hero" style="--swatch: #0f3d3e">Magnetic hero</a></li>
+          </ul>
+        </nav>
+      </div>
 
-      <section class="demos" aria-labelledby="demos-title">
-        <h2 id="demos-title" class="visually-hidden">Demos</h2>
-        <ul class="demo-list">
-          <li class="demo" style="--swatch: #1f3b2d">
-            <a href="/demos/coffee-origins/">
-              <img class="demo-thumb" src="/thumbs/coffee-origins.webp" alt="" width="480" height="252" loading="lazy" decoding="async" />
-              <span class="demo-name">Coffee origins</span>
-              <span class="demo-what">A pinned section that scrolls sideways through four growing regions.</span>
-              <span class="demo-price">A section like this: $80–120</span>
-            </a>
-          </li>
-          <li class="demo" style="--swatch: #9fb3bd">
-            <a href="/demos/pour-over/">
-              <img class="demo-thumb" src="/thumbs/pour-over.webp" alt="" width="480" height="252" loading="lazy" decoding="async" />
-              <span class="demo-name">Pour-over in 3D</span>
-              <span class="demo-what">A product model that turns as you scroll, with a note at each angle.</span>
-              <span class="demo-price">A 3D hero like this: $150–250</span>
-            </a>
-          </li>
-          <li class="demo" style="--swatch: #2f4bff">
-            <a href="/demos/festival-type/">
-              <img class="demo-thumb" src="/thumbs/festival-type.webp" alt="" width="480" height="252" loading="lazy" decoding="async" />
-              <span class="demo-name">Festival poster</span>
-              <span class="demo-what">Type that stretches, thickens and slides with the scroll.</span>
-              <span class="demo-price">A section like this: $80–120</span>
-            </a>
-          </li>
-          <li class="demo" style="--swatch: #6f7680">
-            <a href="/demos/page-transitions/">
-              <img class="demo-thumb" src="/thumbs/page-transitions.webp" alt="" width="480" height="252" loading="lazy" decoding="async" />
-              <span class="demo-name">Page transitions</span>
-              <span class="demo-what">A project card that grows into its own page, with the back button working.</span>
-              <span class="demo-price">Transitions like these: $80–120</span>
-            </a>
-          </li>
-          <li class="demo" style="--swatch: #0f3d3e">
-            <a href="/demos/magnetic-hero/">
-              <img class="demo-thumb" src="/thumbs/magnetic-hero.webp" alt="" width="480" height="252" loading="lazy" decoding="async" />
-              <span class="demo-name">Magnetic hero</span>
-              <span class="demo-what">A first screen where the cursor, letters and buttons answer the pointer.</span>
-              <span class="demo-price">A hero like this: $80–120</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+      <div class="reel">
+        <article class="clip" id="coffee-origins" aria-labelledby="coffee-origins-title">
+          <a class="clip-frame" href="/demos/coffee-origins/" tabindex="-1" aria-hidden="true" style="--swatch: #1f3b2d">
+            <video muted loop playsinline preload="none" poster="/clips/coffee-origins.webp" width="960" height="540">
+              <source src="/clips/coffee-origins.mp4" type="video/mp4" />
+            </video>
+          </a>
+          <div class="clip-text">
+            <h2 id="coffee-origins-title">Coffee origins</h2>
+            <p class="clip-what">A pinned section that scrolls sideways through four growing regions, with the contour lines shifting under each one.</p>
+            <p class="clip-price">$80–120 for a section like this</p>
+            <p class="clip-links">
+              <a href="/demos/coffee-origins/">Open the demo</a>
+              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/coffee-origins">Read the code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="clip" id="pour-over" aria-labelledby="pour-over-title">
+          <a class="clip-frame" href="/demos/pour-over/" tabindex="-1" aria-hidden="true" style="--swatch: #9fb3bd">
+            <video muted loop playsinline preload="none" poster="/clips/pour-over.webp" width="960" height="540">
+              <source src="/clips/pour-over.mp4" type="video/mp4" />
+            </video>
+          </a>
+          <div class="clip-text">
+            <h2 id="pour-over-title">Pour-over in 3D</h2>
+            <p class="clip-what">A three.js model of a dripper that turns as you scroll, stopping at each angle to explain a part.</p>
+            <p class="clip-price">$150–250 for a 3D hero like this</p>
+            <p class="clip-links">
+              <a href="/demos/pour-over/">Open the demo</a>
+              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/pour-over">Read the code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="clip" id="festival-type" aria-labelledby="festival-type-title">
+          <a class="clip-frame" href="/demos/festival-type/" tabindex="-1" aria-hidden="true" style="--swatch: #2f4bff">
+            <video muted loop playsinline preload="none" poster="/clips/festival-type.webp" width="960" height="540">
+              <source src="/clips/festival-type.mp4" type="video/mp4" />
+            </video>
+          </a>
+          <div class="clip-text">
+            <h2 id="festival-type-title">Festival poster</h2>
+            <p class="clip-what">Display type that stretches, thickens and slides against the scroll, built on one variable font.</p>
+            <p class="clip-price">$80–120 for a section like this</p>
+            <p class="clip-links">
+              <a href="/demos/festival-type/">Open the demo</a>
+              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/festival-type">Read the code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="clip" id="page-transitions" aria-labelledby="page-transitions-title">
+          <a class="clip-frame" href="/demos/page-transitions/" tabindex="-1" aria-hidden="true" style="--swatch: #6f7680">
+            <video muted loop playsinline preload="none" poster="/clips/page-transitions.webp" width="960" height="540">
+              <source src="/clips/page-transitions.mp4" type="video/mp4" />
+            </video>
+          </a>
+          <div class="clip-text">
+            <h2 id="page-transitions-title">Page transitions</h2>
+            <p class="clip-what">A project card that grows into its own page. The URL changes and the back button reverses it.</p>
+            <p class="clip-price">$80–120 for transitions like these</p>
+            <p class="clip-links">
+              <a href="/demos/page-transitions/">Open the demo</a>
+              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/page-transitions">Read the code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="clip" id="magnetic-hero" aria-labelledby="magnetic-hero-title">
+          <a class="clip-frame" href="/demos/magnetic-hero/" tabindex="-1" aria-hidden="true" style="--swatch: #0f3d3e">
+            <video muted loop playsinline preload="none" poster="/clips/magnetic-hero.webp" width="960" height="540">
+              <source src="/clips/magnetic-hero.mp4" type="video/mp4" />
+            </video>
+          </a>
+          <div class="clip-text">
+            <h2 id="magnetic-hero-title">Magnetic hero</h2>
+            <p class="clip-what">A first screen where the cursor, the letters and the buttons lean towards the pointer.</p>
+            <p class="clip-price">$80–120 for a hero like this</p>
+            <p class="clip-links">
+              <a href="/demos/magnetic-hero/">Open the demo</a>
+              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/magnetic-hero">Read the code</a>
+            </p>
+          </div>
+        </article>
+      </div>
     </main>
 
     <footer class="foot">
-      <p>Order one, or ask about your own design:</p>
-      <ul class="links">
-        <li><a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a></li>
-        <li><a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a></li>
-        <li><a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a></li>
-        <li><a href="https://s0larisx.vercel.app">Portfolio</a></li>
-        <li><a href="https://github.com/IridescentGlow/motion-lab">Code on GitHub</a></li>
-      </ul>
+      <p>Want one of these on your own design? Message me on <a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a>,
+        <a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a> or
+        <a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a>.</p>
+      <p class="foot-more">
+        <a href="https://s0larisx.vercel.app">Portfolio</a>
+        <a href="https://github.com/IridescentGlow/motion-lab">All the code on GitHub</a>
+      </p>
     </footer>
 
     <script type="module" src="/src/index.js"></script>

@@ -1,15 +1,14 @@
 import { gsap } from "gsap";
 
-// The one load moment on this page: the headline lines open out from
-// condensed and light to their set width and weight, one after another.
+// The one load moment on this page: the title opens out from
+// condensed and light to its set width and weight.
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  gsap.from(".headline .line", {
+  gsap.from(".title", {
     fontStretch: "75%",
     fontWeight: 300,
     opacity: 0,
-    yPercent: 30,
+    yPercent: 20,
     duration: 1.1,
-    stagger: 0.12,
     ease: "expo.out",
   });
 }
