@@ -3,16 +3,26 @@ import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "../../src/smoo
 
 gsap.registerPlugin(SplitText);
 
+// SplitText's "auto" mode names the split element with aria-label, which screen readers ignore on a
+// plain span, while the letters inside are hidden. So hide the split letters entirely and put an
+// unsplit, visually hidden copy of the words next to them for assistive tech.
+function splitForMotion(el) {
+  const copy = document.createElement("span");
+  copy.className = "visually-hidden";
+  copy.textContent = el.textContent.trim();
+  el.after(copy);
+  return SplitText.create(el, { type: "words, chars", charsClass: "char", aria: "hidden" });
+}
+
 if (!reducedMotion) {
   smoothScroll();
 
-  // SplitText wraps each letter for animation, keeps each word unbreakable on narrow
-  // screens, and keeps the words readable to screen readers.
+  // SplitText wraps each letter for animation and keeps each word unbreakable on narrow screens.
   document.fonts.ready.then(() => {
-    const title = SplitText.create(".title-line", { type: "words, chars", charsClass: "char", aria: "auto" });
+    const titleChars = gsap.utils.toArray(".title-line").flatMap((line) => splitForMotion(line).chars);
 
     // On load the title opens from narrow and light to full width and weight.
-    gsap.from(title.chars, {
+    gsap.from(titleChars, {
       "--wd": 75,
       "--wt": 200,
       yPercent: 20,
@@ -36,7 +46,7 @@ if (!reducedMotion) {
 
     // Each act's name is thickest as it crosses the middle of the screen.
     for (const name of document.querySelectorAll(".act-name")) {
-      const chars = SplitText.create(name, { type: "words, chars", charsClass: "char", aria: "auto" }).chars;
+      const chars = splitForMotion(name).chars;
       gsap.set(chars, { "--wd": 75, "--wt": 200 });
       gsap
         .timeline({
