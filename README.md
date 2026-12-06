@@ -35,6 +35,7 @@ npm run build    # static output in dist/
 
 I'm Dagim Kassa, a front-end developer in Ethiopia (UTC+3). I build sections like these for studios and site owners, part-time, and invoice through PayPal.
 
+- Email: contactphazotron@gmail.com
 - Portfolio: https://s0larisx.vercel.app
 - Upwork: https://www.upwork.com/freelancers/~01acc3af874801062a
 - Fiverr: https://www.fiverr.com/sellers/solaris_x
