@@ -1,0 +1,21 @@
+# Dagim Kassa: motion lab
+
+> Dagim Kassa is a front-end developer in Addis Ababa, Ethiopia (UTC+3). He builds the moving parts of websites for studios: scroll scenes, 3D product heroes, type that reacts and transitions between pages. He works part-time, inside the studio's own design and codebase (plain JavaScript, React or Next.js), under the studio's name, and invoices through PayPal. Email: contactphazotron@gmail.com
+
+The front page's hero spells his name, ዳግም ("again" in Ge'ez), and melts each letter through the seven vowel orders of the Ge'ez script, drawn in WebGL from signed distance fields.
+
+## Pieces
+
+- [Coffee origins](https://dagim-motion-lab.vercel.app/demos/coffee-origins/): a pinned section that scrolls sideways through four regions, with contour lines that draw themselves (GSAP ScrollTrigger, Lenis)
+- [Pour-over in 3D](https://dagim-motion-lab.vercel.app/demos/pour-over/): a dripper modelled in code that turns, tips and swings round with the scroll (three.js, ScrollTrigger)
+- [Festival poster](https://dagim-motion-lab.vercel.app/demos/festival-type/): display type whose width and weight follow the scroll (one variable font, SplitText, ScrollTrigger)
+- [Page transitions](https://dagim-motion-lab.vercel.app/demos/page-transitions/): a project card that grows into its own page, with the back button working (GSAP Flip, History API)
+- [Magnetic hero](https://dagim-motion-lab.vercel.app/demos/magnetic-hero/): a first screen whose cursor, letters and buttons lean toward the pointer (GSAP quickTo, SplitText)
+
+## Working together
+
+- A scroll section: $80–120
+- A 3D hero: $150–250
+- A one-page site: $250–500
+- [All the code on GitHub](https://github.com/IridescentGlow/motion-lab)
+- [Portfolio](https://s0larisx.vercel.app)
