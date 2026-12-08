@@ -11,12 +11,41 @@
     U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Host Grotesk (Latin) and Noto Serif Ethiopic (Ge'ez), both SIL Open Font License (see /fonts),
+   subset by tools/build-geez-sdf.py. The Ge'ez file holds only the glyphs the lab uses. */
+@font-face {
+  font-family: "Host Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/host-grotesk-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Geez Serif";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url("/fonts/noto-serif-ethiopic-geez.woff2") format("woff2-variations");
+  unicode-range: U+1200-137F;
+}
+
 :root {
   --porcelain: #eef1f0;
   --ink: #1c2140;
   --ultramarine: #2f4bff;
   --mist: #c9d0d6;
   --ink-soft: #4a4f6a;
+
+  /* The lab's own colours: coffee cherry, dark roast, bone, and the yellow of the Meskel daisy. */
+  --cherry: #7a1220;
+  --roast: #1b100d;
+  --bone: #ece4d6;
+  --smoke: #b9a99a;
+  --smoke-light: #d4c6b8;
+  --adey: #f2b52a;
+  --host: "Host Grotesk", ui-sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --geez: "Geez Serif", "Noto Serif Ethiopic", "Abyssinica SIL", serif;
 
   --font: "Bricolage Grotesque Variable", ui-sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
@@ -58,7 +87,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ultramarine);
+  outline: 3px solid var(--focus, var(--ultramarine));
   outline-offset: 3px;
 }
 
@@ -71,27 +100,118 @@ a {
   white-space: nowrap;
 }
 
-/* Small "back to the lab" bar shared by every demo page. */
+/* The thin bar every demo shares: the ዳግም mark back to the lab, which piece this is, and the
+   way on. Each demo sets --chrome-ink to suit its own first screen. */
 .lab-bar {
   position: fixed;
-  inset: 1rem var(--gutter) auto auto;
+  inset: 0 0 auto;
   z-index: 50;
-  display: flex;
-  gap: 0.5rem;
-  font-size: 0.875rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem var(--gutter);
+  font: 500 0.875rem/1.2 var(--host);
+  color: var(--chrome-ink, var(--bone));
+  pointer-events: none;
+}
+
+.lab-bar > * {
+  pointer-events: auto;
 }
 
 .lab-bar a {
-  padding: 0.55rem 0.9rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--porcelain);
   text-decoration: none;
-  box-shadow: 0 0 0 1px rgb(238 241 240 / 0.4);
+  text-underline-offset: 0.25em;
 }
 
 .lab-bar a:hover {
-  background: var(--ultramarine);
+  text-decoration: underline;
+}
+
+.lab-mark {
+  justify-self: start;
+  font: 700 1.5rem/1 var(--geez);
+  letter-spacing: -0.02em;
+}
+
+.lab-title {
+  margin: 0;
+}
+
+.lab-title span {
+  margin-right: 0.45em;
+  font-family: var(--geez);
+  font-weight: 400;
+}
+
+.lab-ways {
+  justify-self: end;
+  display: flex;
+  gap: 1.5rem;
+}
+
+@media (max-width: 560px) {
+  .lab-bar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .lab-title {
+    display: none;
+  }
+}
+
+/* A fixed, empty frame that the page transition grows the index recording into. */
+.vt-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  view-transition-name: stage;
+}
+
+/* A fine film grain over the whole page, the same on every page of the lab. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain, 0.09);
+  mix-blend-mode: overlay;
+  animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-2%, -3%); }
+  80% { transform: translate(5%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (hover: none) {
+  .grain::after {
+    animation: none;
+  }
+}
+
+/* Moving between pages of the lab: a short cross-fade, and the recording on the index grows
+   into the demo it shows. Browsers without cross-document view transitions just load the page. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(stage) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,5 +221,15 @@ a {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .grain::after {
+    animation: none;
   }
 }

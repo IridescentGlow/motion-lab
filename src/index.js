@@ -1,42 +1,149 @@
-import { gsap } from "gsap";
+import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "./smooth.js";
+import { startHero } from "./hero.js";
 
-// The one load moment on this page: the title opens out from
-// condensed and light to its set width and weight.
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  gsap.from(".title", {
-    fontStretch: "75%",
-    fontWeight: 300,
-    opacity: 0,
-    yPercent: 20,
-    duration: 1.1,
-    ease: "expo.out",
+const root = document.documentElement;
+const hero = document.querySelector(".hero");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+smoothScroll();
+
+// The hero: WebGL when it can, the HTML word when it can't (or shouldn't move at all).
+if (!reducedMotion) {
+  startHero({ hero, canvas: hero.querySelector(".hero-canvas"), word: hero.querySelector(".hero-word") })
+    .then((live) => {
+      if (!live) return;
+      // The hero stays put while the work slides up over it, and the three letters run together.
+      ScrollTrigger.create({
+        trigger: hero,
+        start: "top top",
+        end: "bottom top",
+        pin: true,
+        pinSpacing: false,
+        scrub: true,
+        onUpdate: (self) => live.setFuse(gsap.parseEase("power2.in")(Math.min(1, self.progress * 1.35))),
+      });
+    })
+    .catch(() => hero.classList.remove("is-live"));
+}
+
+gsap.from([".site-head", ".hero-foot"], {
+  opacity: 0,
+  y: 12,
+  duration: reducedMotion ? 0 : 1,
+  delay: reducedMotion ? 0 : 0.9,
+  ease: "power3.out",
+  stagger: 0.1,
+  clearProps: "transform",
+});
+
+// The header tucks away while you read down the page and comes back when you scroll up.
+const head = document.querySelector(".site-head");
+ScrollTrigger.create({
+  start: 0,
+  end: "max",
+  onUpdate: (self) => head.classList.toggle("is-tucked", self.direction === 1 && self.scroll() > window.innerHeight * 0.9),
+});
+
+// The header reads in roast over the bone section and in bone everywhere else.
+document.querySelectorAll("[data-theme]").forEach((section) => {
+  ScrollTrigger.create({
+    trigger: section,
+    start: "top 2.5rem",
+    end: "bottom 2.5rem",
+    onToggle: (self) => self.isActive && root.setAttribute("data-head", section.dataset.theme),
+  });
+});
+
+// The time in Addis, and the same time on the Ethiopian clock, which counts twelve hours from dawn.
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Addis_Ababa", hour: "numeric", minute: "2-digit", hourCycle: "h23" });
+function tickClock() {
+  const parts = Object.fromEntries(clock.formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const hour = Number(parts.hour);
+  const ethiopian = (hour + 6) % 12 || 12;
+  document.querySelector('[data-clock="addis"]').textContent = `${String(hour).padStart(2, "0")}:${parts.minute}`;
+  document.querySelector('[data-clock="ethiopian"]').textContent = `${ethiopian}:${parts.minute}`;
+}
+tickClock();
+setInterval(tickClock, 15000);
+
+// Each recording plays only while most of it is on screen. With reduced motion they wait for a click.
+const frames = [...document.querySelectorAll(".piece-frame")];
+if (reducedMotion) {
+  frames.forEach((frame) => {
+    frame.querySelector("video").controls = true;
+    frame.removeAttribute("href");
+  });
+} else {
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const video = target.querySelector("video");
+        if (isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }
+    },
+    { threshold: 0.4 },
+  );
+  frames.forEach((frame) => seen.observe(frame));
+
+  // One reveal for every recording: the frame opens out from a narrower window as it comes up.
+  frames.forEach((frame) => {
+    gsap.fromTo(
+      frame,
+      { clipPath: "inset(14% 7% 14% 7%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: frame, start: "top 98%", end: "top 40%", scrub: true } },
+    );
+    gsap.fromTo(
+      frame.querySelector("video"),
+      { scale: 1.14 },
+      { scale: 1, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } },
+    );
   });
 }
 
-// Each recording plays only while most of it is on screen, and the index
-// marks its name. With reduced motion the recordings wait for a click.
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const links = new Map(
-  [...document.querySelectorAll(".toc a")].map((a) => [a.hash.slice(1), a]),
-);
-
-if (reduce) {
-  document.querySelectorAll(".clip video").forEach((v) => (v.controls = true));
+// Over a recording the cursor becomes a yellow disc that says "Open".
+if (finePointer && !reducedMotion) {
+  root.classList.add("has-cursor");
+  const cursor = document.querySelector(".cursor");
+  const x = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3.out" });
+  const y = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3.out" });
+  window.addEventListener("pointermove", (e) => {
+    x(e.clientX);
+    y(e.clientY);
+  });
+  frames.forEach((frame) => {
+    frame.addEventListener("pointerenter", () => gsap.to(cursor, { scale: 1, duration: 0.45, ease: "back.out(1.6)" }));
+    frame.addEventListener("pointerleave", () => gsap.to(cursor, { scale: 0, duration: 0.3, ease: "power2.in" }));
+  });
 }
 
-const seen = new IntersectionObserver(
-  (entries) => {
-    for (const { target, isIntersecting } of entries) {
-      const video = target.querySelector("video");
-      if (isIntersecting) {
-        links.forEach((a, id) => a.setAttribute("aria-current", String(id === target.id)));
-        if (!reduce) video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    }
-  },
-  { threshold: 0.55 },
-);
+// Copy the address, and say so.
+const copy = document.querySelector(".copy");
+const status = document.querySelector(".copy-status");
+copy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(copy.dataset.copy);
+    status.textContent = "Copied.";
+  } catch {
+    status.textContent = "Couldn't copy it: select the address above instead.";
+  }
+  setTimeout(() => (status.textContent = ""), 2500);
+});
 
-document.querySelectorAll(".clip").forEach((clip) => seen.observe(clip));
+// Page transitions: the recording you click grows into its demo, and coming back the demo shrinks
+// into its place again. Only one element may carry the name at a time.
+function nameFrame(url) {
+  frames.forEach((f) => (f.style.viewTransitionName = ""));
+  const match = url && frames.find((f) => f.href && new URL(f.href).pathname === new URL(url).pathname);
+  if (match) match.style.viewTransitionName = "stage";
+}
+window.addEventListener("pageswap", (e) => {
+  if (e.viewTransition && e.activation?.entry?.url) nameFrame(e.activation.entry.url);
+});
+window.addEventListener("pagereveal", (e) => {
+  const from = window.navigation?.activation?.from?.url;
+  if (e.viewTransition && from) {
+    nameFrame(from);
+    e.viewTransition.finished.finally(() => nameFrame(null));
+  }
+});

@@ -1,210 +1,604 @@
 @import "./base.css";
 
-.top {
+/* The lab's front page. Four grounds in coffee colours (cherry, roast, bone, cherry), one family for
+   the Latin text (Host Grotesk) and Noto Serif Ethiopic for the Ge'ez. The one loud thing is the
+   ዳግም hero; everything after it stays quiet so the five recordings can do the talking. */
+
+:root {
+  --margin: clamp(1.25rem, 0.55rem + 3.1vw, 3.5rem);
+  --gap: clamp(1rem, 0.55rem + 1.4vw, 2rem);
+  --text: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --statement: clamp(1.5rem, 0.95rem + 2.3vw, 2.75rem);
+  --muted-on-bone: #5f4c43;
+  --hairline-dark: rgb(236 228 214 / 0.14);
+  --hairline-light: rgb(27 16 13 / 0.16);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  font-family: var(--host);
+  font-size: var(--text);
+  line-height: 1.5;
+  color: var(--bone);
+  background: var(--roast);
+  -webkit-font-smoothing: antialiased;
+  --focus: var(--adey);
+}
+
+::selection {
+  background: var(--adey);
+  color: var(--roast);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.skip {
+  position: fixed;
+  left: var(--margin);
+  top: 0.75rem;
+  z-index: 80;
+  padding: 0.6rem 1rem;
+  background: var(--adey);
+  color: var(--roast);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* Header: fixed, plain text. Its colour follows the ground it sits over. */
+.site-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
-  padding: 1.25rem var(--gutter);
+  padding: 1.35rem var(--margin);
+  color: var(--bone);
+  transition: color 0.35s, transform 0.5s var(--ease-out);
+  pointer-events: none;
 }
 
-.name {
-  font-weight: 700;
+/* Out of the way while reading down the page; back as soon as you scroll up or tab into it. */
+.site-head.is-tucked:not(:focus-within) {
+  transform: translateY(-110%);
+}
+
+.site-head > * {
+  pointer-events: auto;
+}
+
+html[data-head="light"] .site-head {
+  color: var(--roast);
+  --focus: var(--roast);
+}
+
+.site-head a {
   text-decoration: none;
+  text-underline-offset: 0.3em;
 }
 
-.hire {
-  display: flex;
-  gap: 1.25rem;
+.site-head a:hover {
+  text-decoration: underline;
 }
 
-.hire a,
-.foot a,
-.clip-links a {
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-}
-
-.hire a:hover,
-.foot a:hover,
-.clip-links a:hover {
-  color: var(--ultramarine);
-}
-
-/* Two columns: a short index that stays put, and the recordings that scroll past it. */
-.lab {
-  display: grid;
-  grid-template-columns: minmax(15rem, 24rem) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 6rem);
-  padding: 0 var(--gutter);
-}
-
-.index {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  min-height: 100svh;
-  padding-block: clamp(2rem, 8vh, 5rem) 2rem;
-}
-
-.title {
-  margin: 0;
-  font-size: clamp(2.75rem, 2rem + 3vw, 4.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  font-weight: 760;
-  font-stretch: 78%;
-}
-
-.lede {
-  margin: 1.5rem 0 0;
-  max-width: 30em;
-  color: var(--ink-soft);
-}
-
-.toc ul {
-  list-style: none;
-  margin: 2.75rem 0 0;
-  padding: 0;
-}
-
-/* The name of the recording in view gets heavier, and its colour square slides in. */
-.toc a {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.3rem 0;
-  font-size: var(--step-1);
-  font-weight: 340;
-  text-decoration: none;
-  transition: font-weight 0.4s ease;
-}
-
-.toc a::before {
-  content: "";
-  flex: none;
-  width: 0.7em;
-  height: 0.7em;
-  border-radius: 2px;
-  background: var(--swatch);
-  transform: scale(0);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-
-.toc a:hover,
-.toc a[aria-current="true"] {
-  font-weight: 720;
-}
-
-.toc a[aria-current="true"]::before {
-  transform: scale(1);
-}
-
-.reel {
-  display: grid;
-  gap: clamp(4.5rem, 14vh, 9rem);
-  padding-block: clamp(2rem, 8vh, 5rem) clamp(4rem, 12vh, 8rem);
-}
-
-.clip-frame {
-  display: block;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--swatch);
-}
-
-.clip-frame video {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.clip-text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 0.4rem 2rem;
-  margin-top: 1.25rem;
-}
-
-.clip-text h2 {
-  grid-row: span 2;
-  margin: 0;
-  font-size: var(--step-2);
-  font-weight: 700;
-  font-stretch: 85%;
-  line-height: 1.1;
-}
-
-.clip-what,
-.clip-price,
-.clip-links {
-  margin: 0;
-  max-width: 36em;
-}
-
-.clip-price {
-  grid-column: 2;
+.site-name {
   font-weight: 600;
 }
 
-.clip-links {
-  grid-column: 2;
+.site-head nav {
+  display: flex;
+  gap: clamp(1.1rem, 2.4vw, 2.25rem);
+}
+
+/* Hero: the word is drawn by WebGL (src/hero.js); the HTML word underneath is what shows before
+   it loads, with reduced motion, or without WebGL2, and it is set in exactly the same place. */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: var(--cherry);
+  color: var(--bone);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.hero-word {
+  --size: min(calc((100vw - 2 * var(--margin)) / 2.62), calc(100svh - 18rem));
+  position: absolute;
+  left: var(--margin);
+  top: max(4.5rem, 11svh);
+  margin: 0;
+  font: 700 var(--size) / 1 var(--geez);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.45s 0.15s;
+}
+
+.hero-probe {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.hero.is-live .hero-canvas {
+  opacity: 1;
+}
+
+.hero.is-live .hero-word {
+  opacity: 0;
+}
+
+.hero-foot {
+  position: absolute;
+  inset: auto var(--margin) clamp(1.5rem, 4.5svh, 3.25rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem 3rem;
+}
+
+.hero-intro {
+  max-width: 36rem;
+}
+
+.hero-intro h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 1.15rem + 2vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hero-intro p {
+  margin: 0;
+  max-width: 32em;
+  font-size: var(--lead);
+  line-height: 1.45;
+  color: var(--smoke-light);
+}
+
+.hero-clock {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  text-align: right;
+  font-size: 0.9375rem;
+  color: var(--smoke-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-clock b {
+  font-weight: 600;
+  color: var(--bone);
+}
+
+/* Work: five pieces on dark roast, each a large recording that plays while it is on screen. */
+.work {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 15vh, 10rem) var(--margin) clamp(2rem, 6vh, 4rem);
+  background: var(--roast);
+  color: var(--bone);
+}
+
+.work-head,
+.piece,
+.about,
+.offer {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.work-head {
+  margin-bottom: clamp(2.5rem, 9vh, 6rem);
+}
+
+.work-head h2,
+.about-text h2,
+.offer h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.work-head h2 {
+  grid-column: 1 / 3;
+  color: var(--smoke);
+}
+
+.work-head p {
+  grid-column: 3 / 12;
+  max-width: 28ch;
+  margin: 0;
+  font-size: var(--statement);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.piece {
+  row-gap: 1.25rem;
+  padding-block: clamp(2.5rem, 8vh, 5.5rem);
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.piece-num {
+  grid-column: 1 / 3;
+  grid-row: 1 / 4;
+  align-self: start;
+  position: sticky;
+  top: 5.5rem;
+  margin: 0;
+  font: 300 clamp(3.25rem, 1.6rem + 6vw, 8.5rem) / 0.8 var(--geez);
+  color: var(--smoke);
+}
+
+.piece-text {
+  grid-column: 3 / 13;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-top: 0.5rem;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 3rem;
 }
 
-.foot {
-  padding: clamp(3rem, 8vh, 5rem) var(--gutter) 3.5rem;
-  border-top: 1px solid var(--mist);
-}
-
-.foot p {
+.piece-text h3 {
   margin: 0;
-  max-width: 34em;
-  font-size: var(--step-1);
+  font-size: clamp(2.25rem, 1.25rem + 3.8vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
-.foot .foot-more {
+.piece-text h3 a {
+  text-decoration: none;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+.piece-text h3 a:hover {
+  text-decoration: underline;
+}
+
+.piece-what {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--smoke-light);
+}
+
+.piece-frame {
+  grid-column: 3 / 13;
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #2a1814;
+}
+
+.piece-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.piece-meta {
+  grid-column: 3 / 13;
   display: flex;
-  gap: 1.5rem;
-  margin-top: 1.25rem;
-  font-size: var(--step-0);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--smoke);
 }
 
-@media (max-width: 860px) {
-  .lab {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+.piece-meta a {
+  color: var(--bone);
+  text-underline-offset: 0.25em;
+}
+
+/* About and working together: bone ground, roast text. */
+.about {
+  position: relative;
+  z-index: 1;
+  row-gap: clamp(4.5rem, 14vh, 9rem);
+  padding: clamp(5rem, 15vh, 10rem) var(--margin);
+  background: var(--bone);
+  color: var(--roast);
+  --focus: var(--roast);
+}
+
+.about ::selection {
+  background: var(--roast);
+  color: var(--bone);
+}
+
+.portrait {
+  grid-column: 1 / 5;
+  align-self: start;
+  margin: 0;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  filter: saturate(0.88) contrast(1.04);
+}
+
+.about-text {
+  grid-column: 7 / 13;
+  align-self: end;
+}
+
+.about-text h2,
+.offer h2 {
+  color: var(--muted-on-bone);
+}
+
+.about-text h2 {
+  margin-bottom: 1.5rem;
+}
+
+.about-lead {
+  margin: 0 0 1.5rem;
+  font-size: var(--statement);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.about-text p:not(.about-lead) {
+  max-width: 36em;
+  margin: 0;
+}
+
+.offer {
+  grid-column: 1 / 13;
+  row-gap: 1.5rem;
+}
+
+.offer h2 {
+  grid-column: 1 / 4;
+}
+
+.offer-list {
+  grid-column: 4 / 13;
+  margin: 0;
+}
+
+.offer-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding-block: 1.35rem;
+  border-top: 1px solid var(--hairline-light);
+}
+
+.offer-list dt {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.offer-list dd {
+  margin: 0;
+}
+
+.offer-list .price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.offer-terms {
+  grid-column: 4 / 13;
+  max-width: 44em;
+  margin: 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--hairline-light);
+  color: var(--muted-on-bone);
+}
+
+/* Contact: back to cherry, with the address as the last big piece of type. */
+.contact {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 16vh, 11rem) var(--margin) clamp(3rem, 9vh, 6rem);
+  background: var(--cherry);
+  color: var(--bone);
+}
+
+.contact h2 {
+  margin: 0 0 1.25rem;
+  font-size: var(--lead);
+  font-weight: 500;
+  color: var(--smoke-light);
+}
+
+.contact-mail {
+  margin: 0;
+  font-size: clamp(2rem, 0.42rem + 7.5vw, 7.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.contact-mail a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.055em no-repeat;
+  transition: background-size 0.6s var(--ease-out);
+}
+
+.contact-mail a:hover,
+.contact-mail a:focus-visible {
+  background-size: 100% 0.055em;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.copy {
+  padding: 0.75rem 1.2rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid rgb(236 228 214 / 0.55);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.copy:hover {
+  background: var(--bone);
+  color: var(--cherry);
+}
+
+.copy-status {
+  color: var(--smoke-light);
+}
+
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: clamp(4rem, 12vh, 7rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elsewhere a {
+  text-underline-offset: 0.25em;
+}
+
+.site-foot {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem var(--margin) 2rem;
+  background: var(--cherry);
+  color: var(--smoke-light);
+  border-top: 1px solid var(--hairline-dark);
+  font-size: 0.9375rem;
+}
+
+.site-foot p {
+  margin: 0;
+}
+
+.site-foot span {
+  margin-right: 0.6em;
+  font-family: var(--geez);
+  font-weight: 700;
+  color: var(--bone);
+}
+
+/* The one custom cursor: over a recording, a yellow disc that says what a click does. */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 6.25rem;
+  height: 6.25rem;
+  margin: -3.125rem 0 0 -3.125rem;
+  border-radius: 50%;
+  background: var(--adey);
+  color: var(--roast);
+  font-weight: 600;
+  pointer-events: none;
+  transform: scale(0);
+}
+
+html.has-cursor .piece-frame {
+  cursor: none;
+}
+
+@media (max-width: 760px) {
+  .work-head h2,
+  .work-head p,
+  .piece-num,
+  .piece-text,
+  .piece-frame,
+  .piece-meta,
+  .portrait,
+  .about-text,
+  .offer h2,
+  .offer-list,
+  .offer-terms {
+    grid-column: 1 / -1;
   }
 
-  .index {
-    position: static;
-    min-height: 0;
-    padding-bottom: 0;
+  .work-head {
+    row-gap: 1rem;
   }
 
-  /* On one column each recording carries its own heading, so the index list would only repeat them. */
-  .toc {
-    display: none;
-  }
-
-  .reel {
-    padding-top: 3rem;
-  }
-
-  .clip-text {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .clip-text h2 {
+  .piece-num {
     grid-row: auto;
+    position: static;
+    font-size: 3rem;
   }
 
-  .clip-price,
-  .clip-links {
-    grid-column: 1;
+  .portrait {
+    max-width: 24rem;
+  }
+
+  .offer-list > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .offer-list > div dd:not(.price) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .hero-word {
+    top: clamp(5.5rem, 24svh, 15rem);
+  }
+
+  .hero-foot {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .hero-clock {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
   }
 }

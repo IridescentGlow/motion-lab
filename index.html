@@ -4,155 +4,203 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Motion Lab | Dagim Kassa</title>
+    <link rel="preload" href="/fonts/noto-serif-ethiopic-geez.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Dagim Kassa | Motion for the web, from Addis Ababa</title>
     <meta
       name="description"
-      content="Scroll animation and 3D web effects by Dagim Kassa, a freelance creative front-end developer. Each demo is a finished, working version of something you can order."
+      content="Dagim Kassa builds the moving parts of websites for studios: scroll scenes, 3D product heroes, type that reacts and page transitions. Five working pieces, with the code."
     />
     <link rel="canonical" href="https://dagim-motion-lab.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Motion Lab | Dagim Kassa" />
-    <meta property="og:description" content="Scroll animation and 3D web effects by Dagim Kassa, a freelance creative front-end developer. Each demo is a finished, working version of something you can order." />
+    <meta property="og:title" content="Dagim Kassa | Motion for the web, from Addis Ababa" />
+    <meta property="og:description" content="Scroll scenes, 3D product heroes, type that reacts and page transitions, built into a studio's design and code. Five working pieces, with the code." />
     <meta property="og:url" content="https://dagim-motion-lab.vercel.app/" />
     <meta property="og:image" content="https://dagim-motion-lab.vercel.app/og/lab.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#eef1f0" />
+    <meta name="theme-color" content="#7a1220" />
     <link rel="stylesheet" href="/src/index.css" />
     <script type="speculationrules">
       { "prefetch": [{ "where": { "href_matches": "/demos/*" }, "eagerness": "moderate" }] }
     </script>
   </head>
-  <body>
-    <header class="top">
-      <a class="name" href="https://s0larisx.vercel.app">Dagim Kassa</a>
-      <nav class="hire" aria-label="Order a piece">
-        <a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a>
-        <a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a>
-        <a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a>
+  <body class="grain">
+    <a class="skip" href="#work">Skip to the work</a>
+
+    <header class="site-head">
+      <a class="site-name" href="#top">Dagim Kassa</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Email</a>
       </nav>
     </header>
 
-    <main class="lab">
-      <div class="index">
-        <h1 class="title">Motion lab</h1>
-        <p class="lede">
-          Five small sites I built to show what scroll and 3D work looks like once it's finished.
-          Each one is something you can order for your own page. I'm Dagim, a front-end developer in
-          Ethiopia (UTC+3). I work part-time, under your studio's name if you like, and invoice through PayPal.
-        </p>
-        <nav class="toc" aria-label="Demos">
-          <ul>
-          <li><a href="#coffee-origins" style="--swatch: #1f3b2d">Coffee origins</a></li>
-          <li><a href="#pour-over" style="--swatch: #9fb3bd">Pour-over in 3D</a></li>
-          <li><a href="#festival-type" style="--swatch: #2f4bff">Festival poster</a></li>
-          <li><a href="#page-transitions" style="--swatch: #6f7680">Page transitions</a></li>
-          <li><a href="#magnetic-hero" style="--swatch: #0f3d3e">Magnetic hero</a></li>
-          </ul>
-        </nav>
-      </div>
+    <main>
+      <section class="hero" id="top" data-theme="dark" aria-labelledby="hero-title">
+        <canvas class="hero-canvas" aria-hidden="true"></canvas>
+        <p class="hero-word" lang="am" aria-hidden="true">ዳግም<span class="hero-probe"></span></p>
+        <div class="hero-foot">
+          <div class="hero-intro">
+            <h1 id="hero-title"><span class="visually-hidden" lang="am">ዳግም. </span>Dagim means again.</h1>
+            <p>It's my name, and most of my job: the frames in between. I build motion for the web in Addis Ababa, for studios that need another pair of hands.</p>
+          </div>
+          <p class="hero-clock">
+            <span><b data-clock="addis">12:00</b> in Addis Ababa</span>
+            <span><b data-clock="ethiopian">6:00</b> on the Ethiopian clock, which starts at dawn</span>
+          </p>
+        </div>
+      </section>
 
-      <div class="reel">
-        <article class="clip" id="coffee-origins" aria-labelledby="coffee-origins-title">
-          <a class="clip-frame" href="/demos/coffee-origins/" tabindex="-1" aria-hidden="true" style="--swatch: #1f3b2d">
+      <section class="work" id="work" data-theme="dark" aria-labelledby="work-title">
+        <div class="work-head">
+          <h2 id="work-title">Work</h2>
+          <p>Five small sites for made-up brands. Each one is built around a single kind of motion, and each is something a studio can ask me to build into its own design.</p>
+        </div>
+
+        <article class="piece" id="coffee-origins" aria-labelledby="coffee-origins-title">
+          <p class="piece-num" lang="am" aria-hidden="true">፩</p>
+          <div class="piece-text">
+            <h3 id="coffee-origins-title"><a href="/demos/coffee-origins/">Coffee origins</a></h3>
+            <p class="piece-what">A pinned section that scrolls sideways through four growing regions, with contour lines that draw themselves as you go.</p>
+          </div>
+          <a class="piece-frame" href="/demos/coffee-origins/" tabindex="-1" aria-hidden="true">
             <video muted loop playsinline preload="none" poster="/clips/coffee-origins.webp" width="960" height="540">
               <source src="/clips/coffee-origins.mp4" type="video/mp4" />
             </video>
           </a>
-          <div class="clip-text">
-            <h2 id="coffee-origins-title">Coffee origins</h2>
-            <p class="clip-what">A pinned section that scrolls sideways through four growing regions, with the contour lines shifting under each one.</p>
-            <p class="clip-price">$80–120 for a section like this</p>
-            <p class="clip-links">
-              <a href="/demos/coffee-origins/">Open the demo</a>
-              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/coffee-origins">Read the code</a>
-            </p>
-          </div>
+          <p class="piece-meta">
+            <span>For Buna Street Roasters, a made-up roastery. GSAP ScrollTrigger and Lenis.</span>
+            <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/coffee-origins">Read the code</a>
+          </p>
         </article>
 
-        <article class="clip" id="pour-over" aria-labelledby="pour-over-title">
-          <a class="clip-frame" href="/demos/pour-over/" tabindex="-1" aria-hidden="true" style="--swatch: #9fb3bd">
+        <article class="piece" id="pour-over" aria-labelledby="pour-over-title">
+          <p class="piece-num" lang="am" aria-hidden="true">፪</p>
+          <div class="piece-text">
+            <h3 id="pour-over-title"><a href="/demos/pour-over/">Pour-over in 3D</a></h3>
+            <p class="piece-what">A dripper modelled in code that turns, tips and swings round as you scroll, stopping at each angle to explain a part.</p>
+          </div>
+          <a class="piece-frame" href="/demos/pour-over/" tabindex="-1" aria-hidden="true">
             <video muted loop playsinline preload="none" poster="/clips/pour-over.webp" width="960" height="540">
               <source src="/clips/pour-over.mp4" type="video/mp4" />
             </video>
           </a>
-          <div class="clip-text">
-            <h2 id="pour-over-title">Pour-over in 3D</h2>
-            <p class="clip-what">A three.js model of a dripper that turns as you scroll, stopping at each angle to explain a part.</p>
-            <p class="clip-price">$150–250 for a 3D hero like this</p>
-            <p class="clip-links">
-              <a href="/demos/pour-over/">Open the demo</a>
-              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/pour-over">Read the code</a>
-            </p>
-          </div>
+          <p class="piece-meta">
+            <span>For Tula Ceramics, a made-up pottery. three.js and ScrollTrigger.</span>
+            <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/pour-over">Read the code</a>
+          </p>
         </article>
 
-        <article class="clip" id="festival-type" aria-labelledby="festival-type-title">
-          <a class="clip-frame" href="/demos/festival-type/" tabindex="-1" aria-hidden="true" style="--swatch: #2f4bff">
+        <article class="piece" id="festival-type" aria-labelledby="festival-type-title">
+          <p class="piece-num" lang="am" aria-hidden="true">፫</p>
+          <div class="piece-text">
+            <h3 id="festival-type-title"><a href="/demos/festival-type/">Festival poster</a></h3>
+            <p class="piece-what">Display type that stretches and thickens with the scroll, over a ticker that leans into how fast you go.</p>
+          </div>
+          <a class="piece-frame" href="/demos/festival-type/" tabindex="-1" aria-hidden="true">
             <video muted loop playsinline preload="none" poster="/clips/festival-type.webp" width="960" height="540">
               <source src="/clips/festival-type.mp4" type="video/mp4" />
             </video>
           </a>
-          <div class="clip-text">
-            <h2 id="festival-type-title">Festival poster</h2>
-            <p class="clip-what">Display type that stretches, thickens and slides against the scroll, built on one variable font.</p>
-            <p class="clip-price">$80–120 for a section like this</p>
-            <p class="clip-links">
-              <a href="/demos/festival-type/">Open the demo</a>
-              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/festival-type">Read the code</a>
-            </p>
-          </div>
+          <p class="piece-meta">
+            <span>For Shega Sound Week, a made-up music festival. One variable font, SplitText and ScrollTrigger.</span>
+            <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/festival-type">Read the code</a>
+          </p>
         </article>
 
-        <article class="clip" id="page-transitions" aria-labelledby="page-transitions-title">
-          <a class="clip-frame" href="/demos/page-transitions/" tabindex="-1" aria-hidden="true" style="--swatch: #6f7680">
+        <article class="piece" id="page-transitions" aria-labelledby="page-transitions-title">
+          <p class="piece-num" lang="am" aria-hidden="true">፬</p>
+          <div class="piece-text">
+            <h3 id="page-transitions-title"><a href="/demos/page-transitions/">Page transitions</a></h3>
+            <p class="piece-what">A project card whose drawing grows into its own page. The address changes, and the back button runs it in reverse.</p>
+          </div>
+          <a class="piece-frame" href="/demos/page-transitions/" tabindex="-1" aria-hidden="true">
             <video muted loop playsinline preload="none" poster="/clips/page-transitions.webp" width="960" height="540">
               <source src="/clips/page-transitions.mp4" type="video/mp4" />
             </video>
           </a>
-          <div class="clip-text">
-            <h2 id="page-transitions-title">Page transitions</h2>
-            <p class="clip-what">A project card that grows into its own page. The URL changes and the back button reverses it.</p>
-            <p class="clip-price">$80–120 for transitions like these</p>
-            <p class="clip-links">
-              <a href="/demos/page-transitions/">Open the demo</a>
-              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/page-transitions">Read the code</a>
-            </p>
-          </div>
+          <p class="piece-meta">
+            <span>For Gojo Architects, a made-up practice. GSAP Flip and the History API.</span>
+            <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/page-transitions">Read the code</a>
+          </p>
         </article>
 
-        <article class="clip" id="magnetic-hero" aria-labelledby="magnetic-hero-title">
-          <a class="clip-frame" href="/demos/magnetic-hero/" tabindex="-1" aria-hidden="true" style="--swatch: #0f3d3e">
+        <article class="piece" id="magnetic-hero" aria-labelledby="magnetic-hero-title">
+          <p class="piece-num" lang="am" aria-hidden="true">፭</p>
+          <div class="piece-text">
+            <h3 id="magnetic-hero-title"><a href="/demos/magnetic-hero/">Magnetic hero</a></h3>
+            <p class="piece-what">A first screen that answers the pointer: a cursor, letters and buttons that lean toward it, and a record that tilts.</p>
+          </div>
+          <a class="piece-frame" href="/demos/magnetic-hero/" tabindex="-1" aria-hidden="true">
             <video muted loop playsinline preload="none" poster="/clips/magnetic-hero.webp" width="960" height="540">
               <source src="/clips/magnetic-hero.mp4" type="video/mp4" />
             </video>
           </a>
-          <div class="clip-text">
-            <h2 id="magnetic-hero-title">Magnetic hero</h2>
-            <p class="clip-what">A first screen where the cursor, the letters and the buttons lean towards the pointer.</p>
-            <p class="clip-price">$80–120 for a hero like this</p>
-            <p class="clip-links">
-              <a href="/demos/magnetic-hero/">Open the demo</a>
-              <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/magnetic-hero">Read the code</a>
-            </p>
-          </div>
+          <p class="piece-meta">
+            <span>For Kuru Records, a made-up label. GSAP quickTo and SplitText.</span>
+            <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/magnetic-hero">Read the code</a>
+          </p>
         </article>
-      </div>
+      </section>
+
+      <section class="about" id="about" data-theme="light" aria-labelledby="about-title">
+        <figure class="portrait">
+          <img src="/about/dagim.webp" width="581" height="914" loading="lazy" decoding="async" alt="Dagim Kassa in a plum suit and round sunglasses, leaning on a railing outside a building in Addis Ababa." />
+        </figure>
+        <div class="about-text">
+          <h2 id="about-title">About</h2>
+          <p class="about-lead">I'm Dagim Kassa, a front-end developer in Addis Ababa. I build the parts of websites that move: scroll scenes, 3D product heroes, type that reacts, transitions between pages.</p>
+          <p>Before code I spent seven years cutting video in Premiere and After Effects, which is where I learned timing. The way I work now: you send a design and a deadline, and I send back the page moving the way you pictured it, built into your code and shipped under your studio's name.</p>
+        </div>
+
+        <div class="offer" aria-labelledby="offer-title">
+          <h2 id="offer-title">Working together</h2>
+          <dl class="offer-list">
+            <div>
+              <dt>A scroll section</dt>
+              <dd>Pinned scenes, sideways scroll, text that reveals or reacts.</dd>
+              <dd class="price">$80–120</dd>
+            </div>
+            <div>
+              <dt>A 3D hero</dt>
+              <dd>A product model that turns, tips and explains itself as you scroll.</dd>
+              <dd class="price">$150–250</dd>
+            </div>
+            <div>
+              <dt>A one-page site</dt>
+              <dd>Your design, built and animated from top to bottom.</dd>
+              <dd class="price">$250–500</dd>
+            </div>
+          </dl>
+          <p class="offer-terms">Part-time, under your studio's name and in your codebase: plain JavaScript, React or Next.js. Invoiced through PayPal. A small paid trial first is fine.</p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" data-theme="dark" aria-labelledby="contact-title">
+        <h2 id="contact-title">Have a design that should move?</h2>
+        <p class="contact-mail"><a href="mailto:contactphazotron@gmail.com">contactphazotron<wbr />@gmail.com</a></p>
+        <p class="contact-actions">
+          <button class="copy" type="button" data-copy="contactphazotron@gmail.com">Copy the address</button>
+          <span class="copy-status" role="status"></span>
+        </p>
+        <ul class="elsewhere">
+          <li><a href="https://github.com/IridescentGlow/motion-lab">Code on GitHub</a></li>
+          <li><a href="https://s0larisx.vercel.app">Portfolio</a></li>
+          <li><a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a></li>
+          <li><a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a></li>
+          <li><a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a></li>
+        </ul>
+      </section>
     </main>
 
-    <footer class="foot">
-      <p>Want one of these on your own design? Email me at
-        <a href="mailto:contactphazotron@gmail.com">contactphazotron@gmail.com</a>, or message me on
-        <a href="https://www.fiverr.com/sellers/solaris_x">Fiverr</a>,
-        <a href="https://www.upwork.com/freelancers/~01acc3af874801062a">Upwork</a> or
-        <a href="https://contra.com/dagim_demissie_oygpyjmo">Contra</a>.</p>
-      <p class="foot-more">
-        <a href="https://s0larisx.vercel.app">Portfolio</a>
-        <a href="https://github.com/IridescentGlow/motion-lab">All the code on GitHub</a>
-      </p>
+    <footer class="site-foot" data-theme="dark">
+      <p><span lang="am" aria-hidden="true">ዳግም</span> Dagim Kassa, Addis Ababa, 2026. The brands in the demos are made up.</p>
     </footer>
+
+    <div class="cursor" aria-hidden="true"><span>Open</span></div>
 
     <script type="module" src="/src/index.js"></script>
   </body>
