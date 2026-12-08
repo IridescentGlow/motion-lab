@@ -1,46 +1,56 @@
 @import "./base.css";
 
+/* The 404 page in the lab's colours: cherry ground, bone text, the name set large once more. */
+body {
+  background: var(--cherry);
+  color: var(--bone);
+  font-family: var(--host);
+  --focus: var(--adey);
+}
+
 .lost {
   min-height: 100svh;
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 1.25rem;
-  padding: 4rem var(--gutter);
+  gap: 1.5rem;
+  padding: 4rem clamp(1.25rem, 0.55rem + 3.1vw, 3.5rem);
 }
 
-.code {
-  margin: 0;
-  font-size: var(--step-5);
-  line-height: 0.9;
-  font-weight: 800;
-  font-stretch: 75%;
-  color: var(--ultramarine);
+.word {
+  margin: 0 0 1rem;
+  font: 700 clamp(6rem, 3rem + 16vw, 16rem) / 1 var(--geez);
+  letter-spacing: -0.01em;
 }
 
 .lost h1 {
-  max-width: 14em;
+  max-width: 16em;
   margin: 0;
-  font-size: var(--step-2);
-  line-height: 1.15;
-  font-weight: 720;
+  font-size: clamp(1.75rem, 1.15rem + 2vw, 3rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-.lost p:not(.code) {
+.lost p:not(.word) {
   max-width: 34em;
   margin: 0;
-  color: var(--ink-soft);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  color: var(--smoke-light);
 }
 
 .back {
+  margin-top: 0.75rem;
   padding: 0.8rem 1.3rem;
+  border: 1px solid rgb(236 228 214 / 0.55);
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--porcelain);
-  font-weight: 650;
+  color: var(--bone);
+  font-weight: 500;
   text-decoration: none;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 .back:hover {
-  background: var(--ultramarine);
+  background: var(--bone);
+  color: var(--cherry);
 }
