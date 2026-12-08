@@ -5,17 +5,13 @@ body {
   --graphite: #23262b;
   background: var(--stone);
   color: var(--graphite);
+  --chrome-ink: var(--graphite);
+  --focus: var(--graphite);
 }
 
 .masthead {
-  padding: 1.25rem var(--gutter) 0;
+  padding: 4.25rem var(--gutter) 0;
   max-width: 40rem;
-}
-
-@media (max-width: 760px) {
-  .masthead {
-    padding-top: 4.25rem;
-  }
 }
 
 .practice {

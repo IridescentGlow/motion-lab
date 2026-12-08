@@ -22,7 +22,7 @@
       { "prefetch": [{ "where": { "or": [{ "href_matches": "/demos/*" }, { "href_matches": "/" }] }, "eagerness": "moderate" }] }
     </script>
   </head>
-  <body>
+  <body class="grain">
     <header class="masthead">
       <p class="practice">Gojo Architects</p>
       <p class="tagline">Small public buildings in Ethiopia, drawn by hand first.</p>
@@ -101,10 +101,14 @@
     </footer>
 
     <nav class="lab-bar" aria-label="Motion lab">
-      <a href="/">Back to the lab</a>
-      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/page-transitions">Code</a>
-      <a class="lab-next" href="/demos/magnetic-hero/">Next<span class="visually-hidden"> demo: Magnetic hero</span> <span aria-hidden="true">→</span></a>
+      <a class="lab-mark" href="/"><span lang="am" aria-hidden="true">ዳግም</span><span class="visually-hidden">Motion lab home</span></a>
+      <p class="lab-title"><span lang="am" aria-hidden="true">፬</span>Page transitions</p>
+      <p class="lab-ways">
+        <a class="lab-next" href="/demos/magnetic-hero/">Next piece<span class="visually-hidden">: Magnetic hero</span></a>
+        <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/page-transitions">Code</a>
+      </p>
     </nav>
+    <div class="vt-stage" aria-hidden="true"></div>
 
     <script type="module" src="./transitions.js"></script>
   </body>

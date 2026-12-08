@@ -22,7 +22,7 @@
       { "prefetch": [{ "where": { "or": [{ "href_matches": "/demos/*" }, { "href_matches": "/" }] }, "eagerness": "moderate" }] }
     </script>
   </head>
-  <body>
+  <body class="grain">
     <main>
       <section class="poster">
         <h1 class="title">
@@ -58,10 +58,14 @@
     </main>
 
     <nav class="lab-bar" aria-label="Motion lab">
-      <a href="/">Back to the lab</a>
-      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/festival-type">Code</a>
-      <a class="lab-next" href="/demos/page-transitions/">Next<span class="visually-hidden"> demo: Page transitions</span> <span aria-hidden="true">→</span></a>
+      <a class="lab-mark" href="/"><span lang="am" aria-hidden="true">ዳግም</span><span class="visually-hidden">Motion lab home</span></a>
+      <p class="lab-title"><span lang="am" aria-hidden="true">፫</span>Festival poster</p>
+      <p class="lab-ways">
+        <a class="lab-next" href="/demos/page-transitions/">Next piece<span class="visually-hidden">: Page transitions</span></a>
+        <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/festival-type">Code</a>
+      </p>
     </nav>
+    <div class="vt-stage" aria-hidden="true"></div>
 
     <script type="module" src="./festival.js"></script>
   </body>

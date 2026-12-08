@@ -22,7 +22,7 @@
       { "prefetch": [{ "where": { "or": [{ "href_matches": "/demos/*" }, { "href_matches": "/" }] }, "eagerness": "moderate" }] }
     </script>
   </head>
-  <body>
+  <body class="grain">
     <main class="hero">
       <p class="label">Kuru Records</p>
       <h1 class="headline" aria-label="New music from Addis, every Friday.">
@@ -57,10 +57,14 @@
     <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 
     <nav class="lab-bar" aria-label="Motion lab">
-      <a href="/">Back to the lab</a>
-      <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/magnetic-hero">Code</a>
-      <a class="lab-next" href="/demos/coffee-origins/">Next<span class="visually-hidden"> demo: Coffee origins</span> <span aria-hidden="true">→</span></a>
+      <a class="lab-mark" href="/"><span lang="am" aria-hidden="true">ዳግም</span><span class="visually-hidden">Motion lab home</span></a>
+      <p class="lab-title"><span lang="am" aria-hidden="true">፭</span>Magnetic hero</p>
+      <p class="lab-ways">
+        <a class="lab-next" href="/demos/coffee-origins/">Next piece<span class="visually-hidden">: Coffee origins</span></a>
+        <a href="https://github.com/IridescentGlow/motion-lab/tree/main/demos/magnetic-hero">Code</a>
+      </p>
     </nav>
+    <div class="vt-stage" aria-hidden="true"></div>
 
     <script type="module" src="./magnetic.js"></script>
   </body>

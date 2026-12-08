@@ -5,6 +5,8 @@ body {
   --lilac: #c9b6ff;
   background: var(--teal);
   color: var(--porcelain);
+  --chrome-ink: var(--porcelain);
+  --focus: var(--lilac);
   overflow-x: clip;
 }
 

@@ -3,6 +3,8 @@
 body {
   background: #a9bcc5;
   color: var(--ink);
+  --chrome-ink: var(--ink);
+  --focus: var(--ink);
 }
 
 .opening,

@@ -10,6 +10,8 @@ body {
 body {
   background: var(--ultramarine);
   color: var(--porcelain);
+  --chrome-ink: var(--porcelain);
+  --focus: var(--porcelain);
 }
 
 /* Every letter reads its width and weight from two custom properties,
