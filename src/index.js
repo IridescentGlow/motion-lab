@@ -77,14 +77,17 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 15000);
 
-// Each recording plays only while most of it is on screen. With reduced motion they wait for a click.
+// Each recording plays only while most of it is on screen. With reduced motion, or with Data Saver on
+// (data is dear in a lot of places, Addis included), they wait for a click instead.
 const frames = [...document.querySelectorAll(".piece-frame")];
-if (reducedMotion) {
+const saveData = navigator.connection?.saveData === true;
+if (reducedMotion || saveData) {
   frames.forEach((frame) => {
     frame.querySelector("video").controls = true;
     frame.removeAttribute("href");
   });
-} else {
+}
+if (!reducedMotion && !saveData) {
   const seen = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -96,14 +99,18 @@ if (reducedMotion) {
     { threshold: 0.4 },
   );
   frames.forEach((frame) => seen.observe(frame));
+}
 
-  // One reveal for every recording: the frame opens out from a narrower window as it comes up.
+// One reveal for every recording: the frame opens out from a narrower window as it comes up.
+if (!reducedMotion) {
   frames.forEach((frame) => {
     gsap.fromTo(
       frame,
       { clipPath: "inset(14% 7% 14% 7%)" },
       { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: frame, start: "top 98%", end: "top 40%", scrub: true } },
     );
+    // The slow zoom would crop the video controls, so it only runs while the clips play themselves.
+    if (saveData) return;
     gsap.fromTo(
       frame.querySelector("video"),
       { scale: 1.14 },
@@ -112,8 +119,8 @@ if (reducedMotion) {
   });
 }
 
-// Over a recording the cursor becomes a yellow disc that says "Open".
-if (finePointer && !reducedMotion) {
+// Over a recording the cursor becomes a yellow disc that says "Open" (only while the recordings are links).
+if (finePointer && !reducedMotion && !saveData) {
   root.classList.add("has-cursor");
   const cursor = document.querySelector(".cursor");
   const x = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3.out" });
