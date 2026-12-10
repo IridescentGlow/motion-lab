@@ -278,6 +278,18 @@ export async function startHero({ hero, canvas, word }) {
   }
 
   new ResizeObserver(measure).observe(hero);
+  // Dragging the window onto a screen with another pixel density resizes nothing, so the canvas
+  // would stay at the old resolution (soft, or needlessly large). Measure again when it changes.
+  (function watchDensity() {
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener(
+      "change",
+      () => {
+        measure();
+        watchDensity();
+      },
+      { once: true },
+    );
+  })();
   new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(hero);
   canvas.addEventListener("webglcontextlost", () => {
     gsap.ticker.remove(tick);
