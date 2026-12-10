@@ -54,14 +54,25 @@ document.querySelectorAll("[data-theme]").forEach((section) => {
   });
 });
 
-// The time in Addis, and the same time on the Ethiopian clock, which counts twelve hours from dawn.
+// The time in Addis, the same time on the Ethiopian clock, which counts twelve hours from dawn,
+// and today's date on the Ethiopian calendar, which runs seven or eight years behind.
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Addis_Ababa", hour: "numeric", minute: "2-digit", hourCycle: "h23" });
+const calendar = new Intl.DateTimeFormat("en-GB-u-ca-ethiopic", { timeZone: "Africa/Addis_Ababa", day: "numeric", month: "long", year: "numeric" });
 function tickClock() {
-  const parts = Object.fromEntries(clock.formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const now = new Date();
+  const parts = Object.fromEntries(clock.formatToParts(now).map((p) => [p.type, p.value]));
   const hour = Number(parts.hour);
   const ethiopian = (hour + 6) % 12 || 12;
   document.querySelector('[data-clock="addis"]').textContent = `${String(hour).padStart(2, "0")}:${parts.minute}`;
   document.querySelector('[data-clock="ethiopian"]').textContent = `${ethiopian}:${parts.minute}`;
+  // Without the era, which some browsers write as "AM" and read like a time.
+  const date = Object.fromEntries(calendar.formatToParts(now).map((p) => [p.type, p.value]));
+  // Shown only where the browser knows the Ethiopian month names.
+  if (date.month && !/^M?\d+$/.test(date.month)) {
+    const day = document.querySelector('[data-date="ethiopian"]');
+    day.textContent = `${Number(date.day)} ${date.month} ${date.year}`;
+    day.parentElement.hidden = false;
+  }
 }
 tickClock();
 setInterval(tickClock, 15000);
