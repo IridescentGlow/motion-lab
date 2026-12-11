@@ -212,8 +212,8 @@ a {
   }
 }
 
-/* A contrast theme gets the page without texture on top of it. */
-@media (forced-colors: active) {
+/* A contrast theme, or a request for more contrast, gets the page without texture on top of it. */
+@media (forced-colors: active), (prefers-contrast: more) {
   .grain::after {
     display: none;
   }

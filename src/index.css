@@ -615,3 +615,13 @@ html.has-cursor .piece-frame {
     opacity: 1;
   }
 }
+
+/* More contrast asked for: the quieter text steps up a shade, smoke to light smoke, light smoke
+   to bone, and the brown on bone to roast. */
+@media (prefers-contrast: more) {
+  :root {
+    --smoke: #d4c6b8;
+    --smoke-light: var(--bone);
+    --muted-on-bone: var(--roast);
+  }
+}
