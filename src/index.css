@@ -602,3 +602,16 @@ html.has-cursor .piece-frame {
     display: none;
   }
 }
+
+/* Forced colours (Windows contrast themes): the canvas would keep the cherry and bone, so the
+   hero falls back to the HTML word, which takes the system colours. Covers a theme switched on
+   after the page has loaded, too. */
+@media (forced-colors: active) {
+  .hero-canvas {
+    display: none;
+  }
+
+  .hero.is-live .hero-word {
+    opacity: 1;
+  }
+}

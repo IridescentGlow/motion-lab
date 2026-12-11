@@ -7,8 +7,10 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matc
 
 smoothScroll();
 
-// The hero: WebGL when it can, the HTML word when it can't (or shouldn't move at all).
-if (!reducedMotion) {
+// The hero: WebGL when it can, the HTML word when it can't, shouldn't move at all, or has to take
+// the system's colours (forced colours, such as Windows contrast themes, can't reach into a canvas).
+const forcedColors = window.matchMedia("(forced-colors: active)").matches;
+if (!reducedMotion && !forcedColors) {
   startHero({ hero, canvas: hero.querySelector(".hero-canvas"), word: hero.querySelector(".hero-word") })
     .then((live) => {
       if (!live) return;
