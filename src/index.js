@@ -76,8 +76,13 @@ function tickClock() {
     day.parentElement.hidden = false;
   }
 }
-tickClock();
-setInterval(tickClock, 15000);
+// Tick just after each minute turns, so the clocks never show the last minute for a few seconds,
+// and catch up as soon as a hidden tab (whose timers run late) is looked at again.
+(function onTheMinute() {
+  tickClock();
+  setTimeout(onTheMinute, 60000 - (Date.now() % 60000) + 50);
+})();
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && tickClock());
 
 // Each recording plays only while most of it is on screen. With reduced motion, or with Data Saver on
 // (data is dear in a lot of places, Addis included), they wait for a click instead.
