@@ -74,6 +74,7 @@ scene.add(shadow);
 // Wide screens: the model sits right of the notes. Narrow screens: above them.
 function resize() {
   const { clientWidth: w, clientHeight: h } = canvas;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -87,10 +88,23 @@ function resize() {
 }
 
 const render = () => renderer.render(scene, camera);
-window.addEventListener("resize", () => {
+// Watch the canvas itself rather than the window: the pinned stage can change size on its own,
+// and a move to a screen with another pixel density resizes nothing, so listen for that too.
+new ResizeObserver(() => {
   resize();
   render();
-});
+}).observe(canvas);
+(function watchDensity() {
+  matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener(
+    "change",
+    () => {
+      resize();
+      render();
+      watchDensity();
+    },
+    { once: true },
+  );
+})();
 resize();
 
 // Each note owns a third of the scroll; the pose moves between three angles.
