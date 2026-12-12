@@ -133,6 +133,16 @@ body {
   display: none;
 }
 
+/* Without WebGL there is no model to show, only the notes. */
+.no-webgl .stage {
+  min-height: 0;
+  grid-template-rows: auto;
+}
+
+.no-webgl .model {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .notes {
     bottom: 3.5rem;
