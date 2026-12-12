@@ -102,8 +102,22 @@ if (!still && finePointer) {
     tiltX(-((py - (record.top + record.height / 2)) / window.innerHeight) * 30);
   });
 
+  // When the pointer leaves the window, everything that was leaning toward it settles back.
   document.documentElement.addEventListener("pointerleave", () => {
     gsap.to(".cursor", { opacity: 0, duration: 0.2 });
+    pointer = null;
+    for (const pull of pulls) {
+      pull.x(0);
+      pull.y(0);
+    }
+    for (const magnet of magnets) {
+      magnet.x(0);
+      magnet.y(0);
+      magnet.tx(0);
+      magnet.ty(0);
+    }
+    tiltX(0);
+    tiltY(0);
   });
   document.documentElement.addEventListener("pointerenter", () => {
     gsap.to(".cursor", { opacity: 1, duration: 0.2 });
