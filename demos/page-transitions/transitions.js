@@ -30,12 +30,15 @@ const title = detail.querySelector(".detail-title");
 const text = detail.querySelector(".detail-text");
 const facts = detail.querySelector(".detail-facts");
 const duration = reducedMotion ? 0 : 0.85;
+// Each open project names itself in the tab, the history list and to screen readers.
+const pageTitle = document.title;
 
 let current = null; // the open project's <li>, or null on the list
 
 function fillDetail(slug) {
   const project = projects[slug];
   title.textContent = project.title;
+  document.title = `${project.title} | ${pageTitle}`;
   text.textContent = project.text;
   facts.replaceChildren(
     ...Object.entries(project.facts).map(([term, value]) => {
@@ -88,6 +91,7 @@ function close() {
   const state = Flip.getState(drawing);
 
   detail.hidden = true;
+  document.title = pageTitle;
   item.querySelector(".card").prepend(drawing);
   list.inert = false;
   document.body.style.overflow = "";
