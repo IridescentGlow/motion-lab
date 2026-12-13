@@ -51,6 +51,8 @@ function fillDetail(slug) {
 function open(slug, animate = true) {
   const item = list.querySelector(`[data-slug="${slug}"]`);
   if (!item || current === item) return;
+  // Straight from one project to another (an edited address): the open drawing goes home first.
+  if (current) current.querySelector(".card").prepend(slot.querySelector(".drawing"));
   const drawing = item.querySelector(".drawing");
   const state = Flip.getState(drawing);
 
