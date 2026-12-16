@@ -12,6 +12,10 @@ Small, finished versions of the web effects studios ask for, each on its own pag
 
 The letters are drawn in WebGL2 (no library) from signed distance fields. `tools/build-geez-sdf.py` renders the 21 syllables from Noto Serif Ethiopic, turns each into a distance field and packs them into one 88 kB atlas; blending two fields gives clean, ink-like in-between shapes where morphing the outlines tears them. Without WebGL2, or with reduced motion, the same word is plain HTML text in the same place.
 
+Under the name are two clocks for Addis Ababa: the time as most of the world writes it, and the same time on the Ethiopian clock, which counts the hours from dawn, with today's date on the Ethiopian calendar where the browser knows the month names.
+
+The page also follows how it's being viewed. In forced colours (Windows contrast themes) the hero stays HTML text in the system's colours and the grain is off; with `prefers-contrast: more` the quieter text steps up a shade; with Data Saver on, the recordings wait for a click instead of playing themselves. Back from a demo returns to the same place on the page.
+
 ## The pieces
 
 <a href="https://dagim-motion-lab.vercel.app/demos/coffee-origins/"><img src="public/clips/coffee-origins.webp" width="160" alt="Coffee origins"></a> <a href="https://dagim-motion-lab.vercel.app/demos/pour-over/"><img src="public/clips/pour-over.webp" width="160" alt="Pour-over in 3D"></a> <a href="https://dagim-motion-lab.vercel.app/demos/festival-type/"><img src="public/clips/festival-type.webp" width="160" alt="Festival poster"></a> <a href="https://dagim-motion-lab.vercel.app/demos/page-transitions/"><img src="public/clips/page-transitions.webp" width="160" alt="Page transitions"></a> <a href="https://dagim-motion-lab.vercel.app/demos/magnetic-hero/"><img src="public/clips/magnetic-hero.webp" width="160" alt="Magnetic hero"></a>
@@ -19,7 +23,7 @@ The letters are drawn in WebGL2 (no library) from signed distance fields. `tools
 | Demo | What it shows | Built with | Code |
 | --- | --- | --- | --- |
 | [Coffee origins](https://dagim-motion-lab.vercel.app/demos/coffee-origins/) | A pinned section that scrolls sideways through four panels, with contour lines that draw themselves | GSAP ScrollTrigger (`containerAnimation`), Lenis, SVG | [coffee-origins/](demos/coffee-origins/) |
-| [Pour-over in 3D](https://dagim-motion-lab.vercel.app/demos/pour-over/) | A product model that turns, tips and swings round with the scroll, with a note at each angle | three.js (`LatheGeometry`, `RoomEnvironment`), GSAP ScrollTrigger | [pour-over/](demos/pour-over/) |
+| [Pour-over in 3D](https://dagim-motion-lab.vercel.app/demos/pour-over/) | A product model that turns, tips and swings round with the scroll, with a note at each angle (without WebGL, the notes read as a list) | three.js (`LatheGeometry`, `RoomEnvironment`), GSAP ScrollTrigger | [pour-over/](demos/pour-over/) |
 | [Festival poster](https://dagim-motion-lab.vercel.app/demos/festival-type/) | Variable-font type whose width and weight follow the scroll, and a ticker that leans into scroll speed | GSAP SplitText and ScrollTrigger, Bricolage Grotesque (variable) | [festival-type/](demos/festival-type/) |
 | [Page transitions](https://dagim-motion-lab.vercel.app/demos/page-transitions/) | A project card whose drawing grows into its own page and shrinks back; back/forward, Escape and shared links all work | GSAP Flip, History API | [page-transitions/](demos/page-transitions/) |
 | [Magnetic hero](https://dagim-motion-lab.vercel.app/demos/magnetic-hero/) | A custom cursor, headline letters and buttons that lean toward the pointer, and a record that tilts | GSAP quickTo and SplitText, SVG | [magnetic-hero/](demos/magnetic-hero/) |
