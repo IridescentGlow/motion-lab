@@ -7,6 +7,22 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matc
 
 smoothScroll();
 
+// Coming back from a demo, Chrome can restore this page a whole screen too high while the hero is
+// pinned (seen after clicking a recording), so the page keeps its own place for Back and reload.
+// ScrollTrigger re-applies its own copy of this setting after every refresh, so set it through ScrollTrigger.
+// Where the browser blocks storage, restoring stays with the browser.
+try {
+  const place = Number(sessionStorage.getItem("lab-scroll"));
+  ScrollTrigger.clearScrollMemory("manual");
+  const arrival = performance.getEntriesByType("navigation")[0]?.type;
+  if ((arrival === "back_forward" || arrival === "reload") && place > 0) window.scrollTo(0, place);
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem("lab-scroll", String(Math.round(window.scrollY)));
+    } catch {}
+  });
+} catch {}
+
 // The hero: WebGL when it can, the HTML word when it can't, shouldn't move at all, or has to take
 // the system's colours (forced colours, such as Windows contrast themes, can't reach into a canvas).
 const forcedColors = window.matchMedia("(forced-colors: active)").matches;
