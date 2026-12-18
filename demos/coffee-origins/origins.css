@@ -182,3 +182,33 @@ body {
     font-size: 0.7rem;
   }
 }
+
+/* Phones on their side: the panels are short, so the region name, facts and note are set smaller
+   and tighter, with the facts on one line, and nothing is pushed up under the bar. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .panel-body {
+    padding: 3.5rem var(--gutter) 5.5rem;
+  }
+
+  .region {
+    font-size: clamp(2.5rem, 17svh, 13rem);
+  }
+
+  .facts {
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .facts dt {
+    font-size: 0.75rem;
+  }
+
+  .facts dd {
+    font-size: 1rem;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
