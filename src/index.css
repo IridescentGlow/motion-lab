@@ -604,6 +604,14 @@ html.has-cursor .piece-frame {
   }
 }
 
+/* Phones on their side: the hero keeps its 34rem minimum height, so the word is sized for that
+   rather than for the short screen, which left it about 2rem tall. */
+@media (orientation: landscape) and (max-height: 34rem) and (max-width: 60rem) {
+  .hero-word {
+    --size: min(calc((100vw - 2 * var(--margin)) / 2.62), 11rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     display: none;
