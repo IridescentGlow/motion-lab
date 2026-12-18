@@ -597,6 +597,13 @@ html.has-cursor .piece-frame {
   }
 }
 
+/* Small phones (320 × 568): the word sits higher so it clears the introduction under it. */
+@media (max-width: 760px) and (max-height: 600px) and (orientation: portrait) {
+  .hero-word {
+    top: 5.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     display: none;
