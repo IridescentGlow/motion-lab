@@ -43,8 +43,35 @@ for (const panel of document.querySelectorAll(".panel")) {
   }
 }
 
+// The lab bar takes the ink of the region under it, so it stays readable on the sand panel too.
+const colors = gsap.utils.toArray(".panel").map((p) => getComputedStyle(p).getPropertyValue("--fg"));
+const bar = document.querySelector(".lab-bar");
+const parts = bar.querySelectorAll(".lab-mark, .lab-title, .lab-ways a");
+const barLine = (edge) => () => `${edge} ${bar.offsetHeight / 2}px`;
+function ink(color, targets = parts) {
+  for (const part of targets) {
+    part.style.color = color;
+    part.style.setProperty("--focus", color);
+  }
+}
+
+// Whether the closing section has reached the bar, which region's ink each part of the bar has while
+// the regions slide, and how to put the regions' ink back when the closing section scrolls away again.
+let closed = false;
+const showing = [];
+let reink = () => ink(colors.at(-1));
+
 if (reducedMotion) {
   document.documentElement.classList.add("no-motion");
+  // Without motion the regions are stacked, so they scroll past the bar the usual way.
+  gsap.utils.toArray(".panel").forEach((panel, i) => {
+    ScrollTrigger.create({
+      trigger: panel,
+      start: barLine("top"),
+      end: barLine("bottom"),
+      onToggle: (self) => self.isActive && ink(colors[i]),
+    });
+  });
 } else {
   smoothScroll();
 
@@ -129,8 +156,27 @@ if (reducedMotion) {
     });
   }
 
+  // With motion the regions slide in sideways, so each part of the bar (the mark, the title, each link)
+  // changes as a region's edge passes beneath it. The panels are a screen wide each, so the region under
+  // a part follows from how far the track has slid. That is read from the track, which trails the scroll.
+  let centres = [];
+  ScrollTrigger.addEventListener("refresh", () => {
+    centres = [...parts].map((part) => {
+      const box = part.getBoundingClientRect();
+      return box.left + box.width / 2;
+    });
+  });
+  reink = () => {
+    if (closed || !centres.length) return;
+    const shift = -gsap.getProperty(track, "x");
+    parts.forEach((part, i) => {
+      const region = Math.min(colors.length - 1, Math.floor((shift + centres[i]) / window.innerWidth));
+      if (region !== showing[i]) ink(colors[(showing[i] = region)], [part]);
+    });
+  };
+  slide.eventCallback("onUpdate", () => reink());
+
   // The meter text follows the panel colours so it stays readable on the sand panel.
-  const colors = gsap.utils.toArray(".panel").map((p) => getComputedStyle(p).getPropertyValue("--fg"));
   ScrollTrigger.create({
     trigger: ".origins",
     start: "top top",
@@ -141,3 +187,19 @@ if (reducedMotion) {
     },
   });
 }
+
+// Once the closing section reaches the bar, the page's own ink comes back. Made after the pinned
+// section so that its start takes the pin's extra scroll into account.
+ScrollTrigger.create({
+  trigger: ".closing",
+  start: barLine("top"),
+  onEnter: () => {
+    closed = true;
+    showing.length = 0;
+    ink("");
+  },
+  onLeaveBack: () => {
+    closed = false;
+    reink();
+  },
+});
