@@ -129,6 +129,20 @@ a {
   text-decoration: underline;
 }
 
+/* On touch screens the bar's links are small words (17 px tall), so each one answers a fingertip-sized
+   area around it, without moving anything. */
+@media (pointer: coarse) {
+  .lab-bar a {
+    position: relative;
+  }
+
+  .lab-bar a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
+}
+
 .lab-mark {
   justify-self: start;
   font: 700 1.5rem/1 var(--geez);
