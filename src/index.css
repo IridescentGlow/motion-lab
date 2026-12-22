@@ -322,6 +322,20 @@ html[data-head="light"] .site-head {
   text-underline-offset: 0.25em;
 }
 
+/* On touch screens "Read the code" (23 px tall) answers a fingertip-sized area around it, like the
+   links in the demo bar. There's at least 20 px between it and the recording above. */
+@media (pointer: coarse) {
+  .piece-meta a {
+    position: relative;
+  }
+
+  .piece-meta a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
+}
+
 /* About and working together: bone ground, roast text. */
 .about {
   position: relative;
