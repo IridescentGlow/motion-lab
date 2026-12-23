@@ -30,10 +30,10 @@ The page also follows how it's being viewed. In forced colours (Windows contrast
 
 Every demo:
 
-- works on phones (checked at 390 px wide) as well as desktop;
+- works on phones (checked from 320 px wide, and held sideways) as well as desktop;
 - respects `prefers-reduced-motion` with a still, readable layout (and pointer effects only run with a mouse);
 - passes an axe-core accessibility check at 1440 and 390 px wide, with no violations;
-- shares one thin bar (back to the lab, the next piece, the code) and a page transition from the front page;
+- shares one thin bar (back to the lab, the next piece, the code, and a way to get in touch) and a page transition from the front page. The bar's text stays readable on every background it passes over, and on touch screens each link answers a fingertip-sized area;
 - uses no paid plugins or licensed assets (the 3D model is built in code, the font is open source).
 
 The brands on the demo pages (Buna Street Roasters, Tula Ceramics, Shega Sound Week, Gojo Architects, Kuru Records) are fictional.
