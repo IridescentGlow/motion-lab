@@ -33,7 +33,7 @@ Every demo:
 - works on phones (checked from 320 px wide, and held sideways) as well as desktop;
 - respects `prefers-reduced-motion` with a still, readable layout (and pointer effects only run with a mouse);
 - passes an axe-core accessibility check at 1440 and 390 px wide, with no violations;
-- shares one thin bar (back to the lab, the next piece, the code, and a way to get in touch) and a page transition from the front page. The bar's text stays readable on every background it passes over, and on touch screens each link answers a fingertip-sized area;
+- shares one thin bar (back to the lab, the next piece, the code, and a way to get in touch) and a page transition from the front page. The bar's text stays readable on every background it passes over, on touch screens each link answers a fingertip-sized area, and it comes first in the keyboard and screen-reader order, as it does on screen;
 - uses no paid plugins or licensed assets (the 3D model is built in code, the font is open source).
 
 The brands on the demo pages (Buna Street Roasters, Tula Ceramics, Shega Sound Week, Gojo Architects, Kuru Records) are fictional.
@@ -51,7 +51,11 @@ Rebuilding the hero atlas and the font subsets (only needed if the glyphs or fon
 ```sh
 python3 -m venv .venv && .venv/bin/pip install fonttools brotli numpy scipy pillow
 .venv/bin/python tools/build-geez-sdf.py "NotoSerifEthiopic[wdth,wght].ttf" "HostGrotesk[wght].ttf"
+git show c686ed5:public/fonts/bricolage-grotesque-latin.woff2 > /tmp/bricolage-latin.woff2
+.venv/bin/python tools/subset-bricolage.py /tmp/bricolage-latin.woff2
 ```
+
+`tools/subset-bricolage.py` cuts the demos' text font to the characters they show (79 kB, all three axes kept) and prints the `unicode-range` for `src/base.css`; run it again if a demo gains a character outside printable ASCII.
 
 Fonts: Host Grotesk, Noto Serif Ethiopic and Bricolage Grotesque, all under the SIL Open Font License (texts in `public/fonts/`).
 
