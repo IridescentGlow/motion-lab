@@ -110,7 +110,7 @@ function start(renderer) {
       pivot.position.set(0, Math.min(2.6, ceiling - REACH_UP * scale), 0);
     }
     shadow.position.x = pivot.position.x;
-    shadow.position.y = pivot.position.y - 4.1;
+    shadow.position.y = pivot.position.y - 4.1 * scale; // just under the foot, at any size
     pivot.scale.setScalar(scale);
     shadow.scale.setScalar(scale);
   }
