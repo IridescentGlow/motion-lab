@@ -82,18 +82,35 @@ function start(renderer) {
   shadow.position.y = -4.1;
   scene.add(shadow);
 
-  // Wide screens: the model sits right of the notes. Narrow screens: above them.
+  // How far the piece reaches from its pivot over the whole turn, in scene units at scale 1:
+  // up to the rim when the cone tips toward you, down to the far edge of its shadow.
+  const REACH_UP = 7.7;
+  const REACH_DOWN = 6.1;
+  const bar = document.querySelector(".lab-bar");
+  const notesList = document.querySelector(".notes");
+
+  // Wide screens: the model sits right of the notes. Narrow screens: above them, as large as the
+  // width allows, but also small and low enough that the tipped rim stays clear of the demo bar
+  // and the shadow clear of the notes (portrait tablets and near-square windows need both).
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    const wide = w / h > 1.1;
-    pivot.position.set(wide ? 5 : 0, wide ? 0 : 2.6, 0);
+    let scale = 1;
+    if (w / h > 1.1) {
+      pivot.position.set(5, 0, 0);
+    } else {
+      const unitsPerPx = (2 * camera.position.length() * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / h;
+      const stageTop = canvas.getBoundingClientRect().top;
+      const ceiling = (h / 2 - (bar ? bar.getBoundingClientRect().height + 16 : 0)) * unitsPerPx;
+      const floor = (h / 2 - (notesList.getBoundingClientRect().top - stageTop - 8)) * unitsPerPx;
+      scale = Math.min(1, (w / h) * 1.25, (ceiling - floor) / (REACH_UP + REACH_DOWN));
+      pivot.position.set(0, Math.min(2.6, ceiling - REACH_UP * scale), 0);
+    }
     shadow.position.x = pivot.position.x;
     shadow.position.y = pivot.position.y - 4.1;
-    const scale = wide ? 1 : Math.min(1, (w / h) * 1.25);
     pivot.scale.setScalar(scale);
     shadow.scale.setScalar(scale);
   }
