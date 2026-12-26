@@ -31,7 +31,8 @@ body {
 
 .title {
   margin: 0;
-  font-size: clamp(5rem, 0.5rem + 24vw, 19rem);
+  /* Past 900 px of height the cap follows the screen, so the title fills big monitors as it does a laptop. */
+  font-size: clamp(5rem, 0.5rem + 24vw, max(19rem, 33vmin));
   line-height: 0.8;
   letter-spacing: -0.02em;
   font-weight: 800;
@@ -95,7 +96,7 @@ body {
 }
 
 .act-name {
-  font-size: clamp(2.2rem, 0.8rem + 6vw, 7rem);
+  font-size: clamp(2.2rem, 0.8rem + 6vw, max(7rem, 12.4vmin));
   line-height: 0.95;
   letter-spacing: -0.015em;
 }

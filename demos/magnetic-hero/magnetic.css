@@ -34,7 +34,8 @@ body {
 .headline {
   grid-area: headline;
   margin: 0;
-  font-size: clamp(3rem, 1rem + 7.5vw, 9rem);
+  /* The cap grows with the screen's shorter side past 900 px, so big monitors get a bigger headline. */
+  font-size: clamp(3rem, 1rem + 7.5vw, max(9rem, 16vmin));
   line-height: 0.92;
   font-weight: 780;
   font-stretch: 80%;
@@ -54,7 +55,7 @@ body {
 .record-wrap {
   grid-area: record;
   justify-self: center;
-  width: min(100%, 30rem);
+  width: min(100%, max(30rem, 53vmin));
   perspective: 900px;
 }
 
