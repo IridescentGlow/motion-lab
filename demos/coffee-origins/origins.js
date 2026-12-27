@@ -125,7 +125,14 @@ if (reducedMotion) {
     },
   });
 
-  for (const panel of gsap.utils.toArray(".panel")) {
+  gsap.utils.toArray(".panel").forEach((panel, i) => {
+    // The first region is already in place when the slide begins, so it arrives with the section, on the
+    // way down the page. The others arrive from the side, so their triggers follow the slide.
+    const arrives = (from, to) =>
+      i === 0
+        ? { trigger: ".origins", start: `top ${from}`, ...(to && { end: `top ${to}` }) }
+        : { containerAnimation: slide, trigger: panel, start: `left ${from}`, ...(to && { end: `left ${to}` }) };
+
     const lines = panel.querySelectorAll(".contour path");
     for (const line of lines) {
       const length = line.getTotalLength();
@@ -137,13 +144,7 @@ if (reducedMotion) {
       strokeDashoffset: 0,
       stagger: 0.04,
       ease: "none",
-      scrollTrigger: {
-        containerAnimation: slide,
-        trigger: panel,
-        start: "left 85%",
-        end: "left 15%",
-        scrub: true,
-      },
+      scrollTrigger: { ...arrives("85%", "15%"), scrub: true },
     });
 
     // ...and drift slower than the text, which gives the panel its depth.
@@ -169,14 +170,9 @@ if (reducedMotion) {
       duration: 0.9,
       stagger: 0.1,
       ease: "power3.out",
-      scrollTrigger: {
-        containerAnimation: slide,
-        trigger: panel,
-        start: "left 55%",
-        toggleActions: "play none none reverse",
-      },
+      scrollTrigger: { ...arrives("55%"), toggleActions: "play none none reverse" },
     });
-  }
+  });
 
   // The meter text follows the panel colours so it stays readable on the sand panel.
   ScrollTrigger.create({
