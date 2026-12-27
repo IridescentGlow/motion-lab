@@ -78,10 +78,32 @@ if (reducedMotion) {
   const track = document.querySelector(".track");
   const distance = () => track.scrollWidth - window.innerWidth;
 
-  // The section pins for as long as it takes to slide the whole track past.
+  // With motion the regions slide in sideways, so each part of the bar (the mark, the title, each link)
+  // changes as a region's edge passes beneath it. The panels are a screen wide each, so the region under
+  // a part follows from how far the track has slid. That is read from the track, which trails the scroll.
+  let centres = [];
+  ScrollTrigger.addEventListener("refresh", () => {
+    centres = [...parts].map((part) => {
+      const box = part.getBoundingClientRect();
+      return box.left + box.width / 2;
+    });
+  });
+  reink = () => {
+    if (closed || !centres.length) return;
+    const shift = -gsap.getProperty(track, "x");
+    parts.forEach((part, i) => {
+      const region = Math.min(colors.length - 1, Math.floor((shift + centres[i]) / window.innerWidth));
+      if (region !== showing[i]) ink(colors[(showing[i] = region)], [part]);
+    });
+  };
+
+  // The section pins for as long as it takes to slide the whole track past. onUpdate belongs here, not in
+  // a later eventCallback(): ScrollTrigger chains the updates of every trigger that follows this slide
+  // onto the same callback, so replacing it would leave the regions' text hidden.
   const slide = gsap.to(track, {
     x: () => -distance(),
     ease: "none",
+    onUpdate: () => reink(),
     scrollTrigger: {
       trigger: ".origins",
       pin: true,
@@ -155,26 +177,6 @@ if (reducedMotion) {
       },
     });
   }
-
-  // With motion the regions slide in sideways, so each part of the bar (the mark, the title, each link)
-  // changes as a region's edge passes beneath it. The panels are a screen wide each, so the region under
-  // a part follows from how far the track has slid. That is read from the track, which trails the scroll.
-  let centres = [];
-  ScrollTrigger.addEventListener("refresh", () => {
-    centres = [...parts].map((part) => {
-      const box = part.getBoundingClientRect();
-      return box.left + box.width / 2;
-    });
-  });
-  reink = () => {
-    if (closed || !centres.length) return;
-    const shift = -gsap.getProperty(track, "x");
-    parts.forEach((part, i) => {
-      const region = Math.min(colors.length - 1, Math.floor((shift + centres[i]) / window.innerWidth));
-      if (region !== showing[i]) ink(colors[(showing[i] = region)], [part]);
-    });
-  };
-  slide.eventCallback("onUpdate", () => reink());
 
   // The meter text follows the panel colours so it stays readable on the sand panel.
   ScrollTrigger.create({
