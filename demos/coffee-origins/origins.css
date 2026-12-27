@@ -88,6 +88,13 @@ body {
   align-content: end;
   height: 100%;
   padding: 4rem var(--gutter) 7rem;
+  /* The region's own colour, thick behind the facts and the note and thinning out around them, so
+     the contour lines pass behind the big name but never through the small type. */
+  background: radial-gradient(
+    ellipse min(46rem, 120vw) 17rem at var(--text-side, 18%) calc(100% - 12rem),
+    var(--bg) 55%,
+    transparent
+  );
 }
 
 .region {
