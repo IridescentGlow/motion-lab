@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "../../src/smooth.js";
+import { gsap, ScrollTrigger, smoothScroll, reducedMotion, crampedText } from "../../src/smooth.js";
 import "../../src/visits.js";
 
 // Contour lines for each panel's landscape, generated from a seed so every
@@ -62,9 +62,10 @@ let closed = false;
 const showing = [];
 let reink = () => ink(colors.at(-1));
 
-if (reducedMotion) {
-  document.documentElement.classList.add("no-motion");
-  // Without motion the regions are stacked, so they scroll past the bar the usual way.
+if (reducedMotion || crampedText) {
+  document.documentElement.classList.add("is-stacked");
+  // Without motion, or with text too large for a pinned screen, the regions are stacked, so they scroll
+  // past the bar the usual way.
   gsap.utils.toArray(".panel").forEach((panel, i) => {
     ScrollTrigger.create({
       trigger: panel,

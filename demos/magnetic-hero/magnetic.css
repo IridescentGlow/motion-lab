@@ -37,7 +37,8 @@ body {
   grid-area: headline;
   margin: 0;
   /* The cap grows with the screen's shorter side past 900 px, so big monitors get a bigger headline. */
-  font-size: clamp(3rem, 1rem + 7.5vw, max(9rem, 16vmin));
+  /* The floor stops at the screen's width when the text is set very large, so no line is cut off. */
+  font-size: clamp(min(3rem, 20vw), 1rem + 7.5vw, max(9rem, 16vmin));
   line-height: 0.92;
   font-weight: 780;
   font-stretch: 80%;
@@ -191,7 +192,7 @@ body {
 
 @media (max-width: 760px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "label" "headline" "record" "actions" "concept";
   }
 

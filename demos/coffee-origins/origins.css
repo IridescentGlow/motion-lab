@@ -85,6 +85,7 @@ body {
 .panel-body {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: end;
   height: 100%;
   padding: 4rem var(--gutter) 7rem;
@@ -99,7 +100,8 @@ body {
 
 .region {
   margin: 0;
-  font-size: clamp(3.5rem, 1rem + 12vw, 13rem);
+  /* The floor stops at what the longest name can take when the text is set very large. */
+  font-size: clamp(min(3.5rem, 20vw), 1rem + 12vw, 13rem);
   line-height: 0.85;
   font-weight: 800;
   font-stretch: 75%;
@@ -158,21 +160,21 @@ body {
   font-size: 0.8rem;
 }
 
-/* Without motion the regions simply stack, one screen each. */
-.no-motion .origins {
+/* Without motion, or with very large text, the regions simply stack, a screen each or more. */
+.is-stacked .origins {
   height: auto;
 }
 
-.no-motion .track {
+.is-stacked .track {
   display: block;
   width: auto;
 }
 
-.no-motion .panel {
+.is-stacked .panel {
   min-height: 100svh;
 }
 
-.no-motion .meter {
+.is-stacked .meter {
   display: none;
 }
 

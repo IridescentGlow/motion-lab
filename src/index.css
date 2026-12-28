@@ -626,6 +626,59 @@ html.has-cursor .piece-frame {
   }
 }
 
+/* Text set very large on a small screen (a phone at 200%): the hero stops being one screen with the
+   introduction laid over it and reads top to bottom, and nothing sits side by side that can't fit. */
+@media (max-width: 19em), (max-height: 14em) {
+  .site-head {
+    position: absolute;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 0;
+    padding: 6.5rem var(--margin) 2.5rem;
+  }
+
+  .hero-word,
+  .hero-foot {
+    position: static;
+  }
+
+  .hero-word {
+    --size: calc((100vw - 2 * var(--margin)) / 2.62);
+    margin-bottom: 2rem;
+  }
+
+  .work-head,
+  .piece,
+  .about,
+  .offer {
+    column-gap: 0;
+  }
+
+  .offer-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-list > div dd:not(.price) {
+    grid-row: auto;
+  }
+
+  .offer-list .price {
+    text-align: left;
+  }
+
+  .contact-mail {
+    font-size: min(2rem, 7.5vw);
+  }
+
+  .contact-actions {
+    flex-wrap: wrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     display: none;

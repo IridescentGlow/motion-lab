@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "./smooth.js";
+import { gsap, ScrollTrigger, smoothScroll, reducedMotion, crampedText } from "./smooth.js";
 import { startHero } from "./hero.js";
 import "./visits.js";
 
@@ -24,10 +24,11 @@ try {
   });
 } catch {}
 
-// The hero: WebGL when it can, the HTML word when it can't, shouldn't move at all, or has to take
-// the system's colours (forced colours, such as Windows contrast themes, can't reach into a canvas).
+// The hero: WebGL when it can, the HTML word when it can't, shouldn't move at all, has to take the
+// system's colours (forced colours, such as Windows contrast themes, can't reach into a canvas), or
+// has text so large that the hero is longer than a screen.
 const forcedColors = window.matchMedia("(forced-colors: active)").matches;
-if (!reducedMotion && !forcedColors) {
+if (!reducedMotion && !forcedColors && !crampedText) {
   startHero({ hero, canvas: hero.querySelector(".hero-canvas"), word: hero.querySelector(".hero-word") })
     .then((live) => {
       if (!live) return;
