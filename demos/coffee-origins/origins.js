@@ -1,4 +1,5 @@
 import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "../../src/smooth.js";
+import "../../src/visits.js";
 
 // Contour lines for each panel's landscape, generated from a seed so every
 // region gets its own hills but the page looks the same on every visit.

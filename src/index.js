@@ -1,5 +1,6 @@
 import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "./smooth.js";
 import { startHero } from "./hero.js";
+import "./visits.js";
 
 const root = document.documentElement;
 const hero = document.querySelector(".hero");

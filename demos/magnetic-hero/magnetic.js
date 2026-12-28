@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
+import "../../src/visits.js";
 
 gsap.registerPlugin(SplitText);
 

@@ -1,5 +1,6 @@
 import { SplitText } from "gsap/SplitText";
 import { gsap, ScrollTrigger, smoothScroll, reducedMotion } from "../../src/smooth.js";
+import "../../src/visits.js";
 
 gsap.registerPlugin(SplitText);
 

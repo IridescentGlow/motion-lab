@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
+import "../../src/visits.js";
 
 gsap.registerPlugin(Flip);
 

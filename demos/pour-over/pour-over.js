@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { gsap, smoothScroll, reducedMotion } from "../../src/smooth.js";
+import "../../src/visits.js";
 
 const canvas = document.querySelector(".model");
 
