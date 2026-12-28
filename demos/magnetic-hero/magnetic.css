@@ -7,11 +7,13 @@ body {
   color: var(--porcelain);
   --chrome-ink: var(--porcelain);
   --focus: var(--lilac);
-  overflow-x: clip;
 }
 
 .hero {
   position: relative;
+  /* Clipped here, not on the body: there the browser hands it to the window, which hides the tilted
+     record's overhang but can still be slid sideways. */
+  overflow-x: clip;
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
