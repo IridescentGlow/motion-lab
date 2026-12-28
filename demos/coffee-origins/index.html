@@ -46,76 +46,103 @@
 
       <section class="origins" aria-label="The four growing regions">
         <div class="track">
-          <article class="panel" style="--bg: #1f3b2d; --fg: #e8efe6; --line: #6f9a7c" data-seed="3">
+          <article class="panel" id="yirgacheffe" data-region="yirgacheffe" data-seed="3" tabindex="-1" aria-labelledby="yirgacheffe-name">
             <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <div class="panel-body">
-              <h2 class="region reveal">Yirgacheffe</h2>
+              <h2 class="region reveal" id="yirgacheffe-name">Yirgacheffe</h2>
               <dl class="facts reveal">
                 <div><dt>Altitude</dt><dd>1,750–2,200 m</dd></div>
                 <div><dt>Process</dt><dd>Washed</dd></div>
                 <div><dt>In the cup</dt><dd>Jasmine, bergamot, lemon</dd></div>
               </dl>
               <p class="note reveal">Small family plots in the Gedeo hills, picked ripe and washed the same day.</p>
+              <p class="to-bag reveal"><a href="#bag-yirgacheffe">See the Yirgacheffe bag</a></p>
             </div>
           </article>
 
-          <article class="panel" style="--bg: #27445c; --fg: #e9eff4; --line: #7ea3bf" data-seed="11">
+          <article class="panel" id="guji" data-region="guji" data-seed="11" tabindex="-1" aria-labelledby="guji-name">
             <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <div class="panel-body">
-              <h2 class="region reveal">Guji</h2>
+              <h2 class="region reveal" id="guji-name">Guji</h2>
               <dl class="facts reveal">
                 <div><dt>Altitude</dt><dd>1,800–2,300 m</dd></div>
                 <div><dt>Process</dt><dd>Natural</dd></div>
                 <div><dt>In the cup</dt><dd>Blueberry, peach, cacao</dd></div>
               </dl>
               <p class="note reveal">The highest farms we buy from. Cherries dry whole on raised beds for three weeks.</p>
+              <p class="to-bag reveal"><a href="#bag-guji">See the Guji bag</a></p>
             </div>
           </article>
 
-          <article class="panel" style="--bg: #5b2a24; --fg: #f3e7e2; --line: #b0776b" data-seed="23">
+          <article class="panel" id="sidama" data-region="sidama" data-seed="23" tabindex="-1" aria-labelledby="sidama-name">
             <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <div class="panel-body">
-              <h2 class="region reveal">Sidama</h2>
+              <h2 class="region reveal" id="sidama-name">Sidama</h2>
               <dl class="facts reveal">
                 <div><dt>Altitude</dt><dd>1,500–2,200 m</dd></div>
                 <div><dt>Process</dt><dd>Washed</dd></div>
                 <div><dt>In the cup</dt><dd>Stone fruit, black tea, brown sugar</dd></div>
               </dl>
               <p class="note reveal">Red volcanic soil and long, cool nights give a sweet, rounded cup.</p>
+              <p class="to-bag reveal"><a href="#bag-sidama">See the Sidama bag</a></p>
             </div>
           </article>
 
-          <article class="panel" style="--bg: #c39a55; --fg: #1d1a12; --line: #8a6a33" data-seed="41">
+          <article class="panel" id="harar" data-region="harar" data-seed="41" tabindex="-1" aria-labelledby="harar-name">
             <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             <div class="panel-body">
-              <h2 class="region reveal">Harar</h2>
+              <h2 class="region reveal" id="harar-name">Harar</h2>
               <dl class="facts reveal">
                 <div><dt>Altitude</dt><dd>1,500–2,100 m</dd></div>
                 <div><dt>Process</dt><dd>Natural</dd></div>
                 <div><dt>In the cup</dt><dd>Blueberry, mocha, cardamom</dd></div>
               </dl>
               <p class="note reveal">The eastern highlands, dry and sunny, where coffee has been traded for centuries.</p>
+              <p class="to-bag reveal"><a href="#bag-harar">See the Harar bag</a></p>
             </div>
           </article>
         </div>
 
-        <div class="meter" aria-hidden="true">
+        <nav class="meter" aria-label="Regions">
           <span class="meter-fill"></span>
           <ol>
-            <li>Yirgacheffe</li>
-            <li>Guji</li>
-            <li>Sidama</li>
-            <li>Harar</li>
+            <li><a href="#yirgacheffe">Yirgacheffe</a></li>
+            <li><a href="#guji">Guji</a></li>
+            <li><a href="#sidama">Sidama</a></li>
+            <li><a href="#harar">Harar</a></li>
           </ol>
-        </div>
+        </nav>
       </section>
 
       <section class="closing">
         <h2>Taste all four.</h2>
         <p>A box of four 100 g bags, roasted the week it ships.</p>
+        <ul class="shelf">
+          <li class="bag" id="bag-yirgacheffe" data-region="yirgacheffe" data-seed="3" tabindex="-1">
+            <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <h3>Yirgacheffe</h3>
+            <p>Washed, 100 g</p>
+          </li>
+          <li class="bag" id="bag-guji" data-region="guji" data-seed="11" tabindex="-1">
+            <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <h3>Guji</h3>
+            <p>Natural, 100 g</p>
+          </li>
+          <li class="bag" id="bag-sidama" data-region="sidama" data-seed="23" tabindex="-1">
+            <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <h3>Sidama</h3>
+            <p>Washed, 100 g</p>
+          </li>
+          <li class="bag" id="bag-harar" data-region="harar" data-seed="41" tabindex="-1">
+            <svg class="contour" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <h3>Harar</h3>
+            <p>Natural, 100 g</p>
+          </li>
+        </ul>
         <p class="concept">
           Buna Street Roasters is a fictional brand. This page is a demo of a pinned horizontal scroll
-          section by Dagim Kassa, built with GSAP ScrollTrigger and Lenis.
+          section by Dagim Kassa, built with GSAP ScrollTrigger and Lenis. In a real shop, each region
+          would link to its coffee's product page.
         </p>
       </section>
     </main>

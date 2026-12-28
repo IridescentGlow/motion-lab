@@ -22,7 +22,7 @@ The page also follows how it's being viewed. In forced colours (Windows contrast
 
 | Demo | What it shows | Built with | Code |
 | --- | --- | --- | --- |
-| [Coffee origins](https://dagim-motion-lab.vercel.app/demos/coffee-origins/) | A pinned section that scrolls sideways through four panels, with contour lines that draw themselves | GSAP ScrollTrigger (`containerAnimation`), Lenis, SVG | [coffee-origins/](demos/coffee-origins/) |
+| [Coffee origins](https://dagim-motion-lab.vercel.app/demos/coffee-origins/) | A pinned section that scrolls sideways through four panels, with contour lines that draw themselves. Links, the Tab key and shared addresses all reach a region off to the side | GSAP ScrollTrigger (`containerAnimation`), Lenis, SVG | [coffee-origins/](demos/coffee-origins/) |
 | [Pour-over in 3D](https://dagim-motion-lab.vercel.app/demos/pour-over/) | A product model that turns, tips and swings round with the scroll, with a note at each angle (without WebGL, the notes read as a list) | three.js (`LatheGeometry`, `RoomEnvironment`), GSAP ScrollTrigger | [pour-over/](demos/pour-over/) |
 | [Festival poster](https://dagim-motion-lab.vercel.app/demos/festival-type/) | Variable-font type whose width and weight follow the scroll, and a ticker that leans into scroll speed | GSAP SplitText and ScrollTrigger, Bricolage Grotesque (variable) | [festival-type/](demos/festival-type/) |
 | [Page transitions](https://dagim-motion-lab.vercel.app/demos/page-transitions/) | A project card whose drawing grows into its own page and shrinks back; back/forward, Escape and shared links all work | GSAP Flip, History API | [page-transitions/](demos/page-transitions/) |

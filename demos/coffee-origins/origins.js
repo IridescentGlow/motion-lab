@@ -33,9 +33,8 @@ function contourPath(shape, rand, baseY, amplitude) {
 }
 
 const ns = "http://www.w3.org/2000/svg";
-for (const panel of document.querySelectorAll(".panel")) {
-  const rand = random(Number(panel.dataset.seed));
-  const svg = panel.querySelector(".contour");
+for (const svg of document.querySelectorAll(".contour")) {
+  const rand = random(Number(svg.parentElement.dataset.seed)); // a region's bag has the same hills
   const shape = ridge(rand);
   for (let i = 0; i < 14; i++) {
     const path = document.createElementNS(ns, "path");
@@ -75,7 +74,7 @@ if (reducedMotion || crampedText) {
     });
   });
 } else {
-  smoothScroll();
+  const lenis = smoothScroll();
 
   const track = document.querySelector(".track");
   const distance = () => track.scrollWidth - window.innerWidth;
@@ -176,14 +175,75 @@ if (reducedMotion || crampedText) {
     });
   });
 
-  // The meter text follows the panel colours so it stays readable on the sand panel.
+  // The regions sit side by side in a pinned section, so the browser can't scroll to one by itself.
+  // Each place on the slide has a matching place down the page, and links and the Tab key go there.
+  const panels = gsap.utils.toArray(".panel");
+  const placeOf = (i) => {
+    const { start, end } = slide.scrollTrigger;
+    return start + ((end - start) * i) / (panels.length - 1);
+  };
+  const ease = gsap.parseEase("power2.inOut");
+  const goTo = (target, options) => {
+    const region = panels.indexOf(target);
+    const place = region < 0 ? target : Math.ceil(placeOf(region));
+    lenis.scrollTo(place, { offset: region < 0 ? -window.innerHeight * 0.3 : 0, duration: 1.4, easing: ease, ...options });
+  };
+
+  document.querySelector("main").addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.querySelector(link.hash);
+    event.preventDefault();
+    history.replaceState(history.state, "", link.hash); // so the address can be shared
+    goTo(target, {
+      onComplete: () => {
+        if (target.matches(".bag")) gsap.fromTo(target, { y: 0 }, { y: -14, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1 });
+      },
+    });
+    target.focus({ preventScroll: true }); // the next Tab carries on from here
+  });
+
+  // Tabbing to a link in a region that is off to the side brings that region in.
+  track.addEventListener("focusin", (event) => {
+    if (event.target.matches("a:focus-visible")) goTo(event.target.closest(".panel"), { duration: 0.8 });
+  });
+
+  // An address that names a region or a bag opens there. A reload keeps the reader's own place.
+  const named = document.getElementById(location.hash.slice(1));
+  if (named?.matches(".panel, .bag") && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    window.addEventListener("load", () =>
+      requestAnimationFrame(() => {
+        lenis.resize(); // it measured the page before the pin made it longer
+        goTo(named, { immediate: true, force: true });
+      }),
+    );
+  }
+
+  gsap.from(".bag", {
+    yPercent: 25,
+    opacity: 0,
+    duration: 0.9,
+    stagger: 0.1,
+    ease: "power3.out",
+    scrollTrigger: { trigger: ".shelf", start: "top 85%" },
+  });
+
+  // The meter text follows the panel colours so it stays readable on the sand panel, and the name of the
+  // region on screen is marked.
+  const meter = document.querySelector(".meter");
+  const names = meter.querySelectorAll("a");
+  const mark = (index) => {
+    meter.style.color = colors[index];
+    names.forEach((name, i) => (i === index ? name.setAttribute("aria-current", "true") : name.removeAttribute("aria-current")));
+  };
+  mark(0);
   ScrollTrigger.create({
     trigger: ".origins",
     start: "top top",
     end: () => `+=${distance()}`,
     onUpdate: (self) => {
       const index = Math.min(colors.length - 1, Math.round(self.progress * (colors.length - 1)));
-      document.querySelector(".meter").style.color = colors[index];
+      if (!names[index].hasAttribute("aria-current")) mark(index);
     },
   });
 }

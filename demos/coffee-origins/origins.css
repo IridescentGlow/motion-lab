@@ -44,11 +44,39 @@ body {
   opacity: 0.65;
 }
 
+/* The regions' colours, shared by each region's panel and its bag on the shelf. */
+[data-region="yirgacheffe"] {
+  --bg: #1f3b2d;
+  --fg: #e8efe6;
+  --line: #6f9a7c;
+}
+
+[data-region="guji"] {
+  --bg: #27445c;
+  --fg: #e9eff4;
+  --line: #7ea3bf;
+}
+
+[data-region="sidama"] {
+  --bg: #5b2a24;
+  --fg: #f3e7e2;
+  --line: #b0776b;
+}
+
+[data-region="harar"] {
+  --bg: #c39a55;
+  --fg: #1d1a12;
+  --line: #8a6a33;
+}
+
 /* The pinned stage: one screen tall, the track moves sideways inside it. */
 .origins {
   position: relative;
   height: 100svh;
+  /* Clip rather than hidden: a hidden box can still be scrolled, and the browser would do that to reach
+     a focused link in a region off to the side, pushing the whole track out of step. */
   overflow: hidden;
+  overflow: clip;
 }
 
 .track {
@@ -65,6 +93,13 @@ body {
   overflow: hidden;
   background: var(--bg);
   color: var(--fg);
+  --focus: var(--fg);
+}
+
+/* Regions and bags take focus only when a link has just brought them on screen. */
+.panel:focus,
+.bag:focus {
+  outline: none;
 }
 
 .contour {
@@ -132,7 +167,22 @@ body {
   opacity: 0.85;
 }
 
-/* Where you are in the journey: the fill grows as the track moves. */
+.to-bag {
+  margin: 1.25rem 0 0;
+  font-weight: 600;
+}
+
+.to-bag a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  text-underline-offset: 0.25em;
+}
+
+.to-bag a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Where you are in the journey: the fill grows as the track moves, and each name goes to its region. */
 .meter {
   position: absolute;
   left: var(--gutter);
@@ -141,6 +191,7 @@ body {
   height: 2px;
   background: rgb(255 255 255 / 0.25);
   color: inherit;
+  --focus: currentColor;
 }
 
 .meter-fill {
@@ -155,9 +206,87 @@ body {
   display: flex;
   justify-content: space-between;
   margin: 0;
-  padding: 0.6rem 0 0;
+  padding: 0;
   list-style: none;
   font-size: 0.8rem;
+}
+
+.meter a {
+  display: block;
+  padding: 0.6rem 0;
+  text-decoration: none;
+  text-underline-offset: 0.35em;
+}
+
+.meter a:hover,
+.meter a[aria-current] {
+  text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+  .meter a {
+    padding-block: 0.9rem;
+  }
+
+  .to-bag a {
+    padding-block: 0.7rem;
+    margin-block: -0.45rem;
+  }
+}
+
+/* The box: one bag per region, in its region's colours and with its hills. */
+.closing {
+  background: #14271d;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  max-width: 60rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag {
+  position: relative;
+  display: grid;
+  align-content: end;
+  aspect-ratio: 4 / 5;
+  padding: 1rem;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  scroll-margin-top: 5rem;
+}
+
+/* The folded top of the bag. */
+.bag::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.75rem;
+  background: var(--line);
+}
+
+.bag h3,
+.closing .bag p {
+  position: relative;
+  margin: 0;
+}
+
+.bag h3 {
+  font-size: var(--step-2);
+  font-weight: 780;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.closing .bag p {
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+  opacity: 1;
 }
 
 /* Without motion, or with very large text, the regions simply stack, a screen each or more. */
@@ -179,6 +308,10 @@ body {
 }
 
 @media (max-width: 760px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .panel-body {
     padding-bottom: 8rem;
   }
@@ -189,6 +322,18 @@ body {
 
   .meter ol {
     font-size: 0.7rem;
+  }
+}
+
+/* Very large text: one bag to a row, as tall as its label needs. */
+@media (max-width: 19em) {
+  .shelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bag {
+    aspect-ratio: auto;
+    padding-top: 2.5rem;
   }
 }
 
@@ -218,6 +363,11 @@ body {
 
   .note {
     margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .to-bag {
+    margin-top: 0.5rem;
     font-size: 0.9375rem;
   }
 }
