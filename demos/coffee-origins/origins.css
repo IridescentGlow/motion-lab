@@ -44,6 +44,12 @@ body {
   opacity: 0.65;
 }
 
+.closing p.ask {
+  margin-top: 1.25rem;
+  font-size: var(--step-0);
+  opacity: 1;
+}
+
 /* The regions' colours, shared by each region's panel and its bag on the shelf. */
 [data-region="yirgacheffe"] {
   --bg: #1f3b2d;

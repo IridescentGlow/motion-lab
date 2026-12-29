@@ -21,7 +21,8 @@ body {
     "label label"
     "headline record"
     "actions record"
-    "concept concept";
+    "concept concept"
+    "ask ask";
   align-items: center;
   gap: 1.5rem clamp(1rem, 4vw, 4rem);
   padding: 4.5rem var(--gutter) 2.5rem;
@@ -141,6 +142,11 @@ body {
   font-size: 0.95rem;
 }
 
+.ask {
+  grid-area: ask;
+  margin: 0;
+}
+
 /* The custom cursor only exists for a fine pointer with motion allowed. */
 .cursor {
   position: fixed;
@@ -193,7 +199,7 @@ body {
 @media (max-width: 760px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "label" "headline" "record" "actions" "concept";
+    grid-template-areas: "label" "headline" "record" "actions" "concept" "ask";
   }
 
   .record-wrap {

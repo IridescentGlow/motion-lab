@@ -44,6 +44,12 @@ body {
   opacity: 0.75;
 }
 
+.closing p.ask {
+  margin-top: 1.25rem;
+  font-size: var(--step-0);
+  opacity: 1;
+}
+
 .stage {
   position: relative;
   height: 100svh;

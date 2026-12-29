@@ -182,6 +182,10 @@ body {
 .concept {
   max-width: 34em;
   margin: 0;
-  padding: 0 var(--gutter) 4rem;
+  padding: 0 var(--gutter);
   color: #50555d;
+}
+
+.ask {
+  padding: 0 var(--gutter) 4rem;
 }
