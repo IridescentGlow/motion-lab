@@ -28,6 +28,8 @@ The page also follows how it's being viewed. In forced colours (Windows contrast
 | [Page transitions](https://dagim-motion-lab.vercel.app/demos/page-transitions/) | A project card whose drawing grows into its own page and shrinks back; back/forward, Escape and shared links all work | GSAP Flip, History API | [page-transitions/](demos/page-transitions/) |
 | [Magnetic hero](https://dagim-motion-lab.vercel.app/demos/magnetic-hero/) | A custom cursor, headline letters and buttons that lean toward the pointer, and a record that tilts | GSAP quickTo and SplitText, SVG | [magnetic-hero/](demos/magnetic-hero/) |
 
+Coffee origins also comes as a [section for Shopify themes](shopify/), where each coffee is a product picked in the theme editor.
+
 Every demo:
 
 - works on phones (checked from 320 px wide, and held sideways) as well as desktop;
