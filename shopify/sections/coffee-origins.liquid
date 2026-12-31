@@ -1,0 +1,501 @@
+{%- comment -%}
+  Coffee origins: a section that scrolls sideways through a shop's coffees, one screen each.
+
+  Works in any Online Store 2.0 theme. Copy this file to sections/, and gsap.min.js and ScrollTrigger.min.js
+  to assets/ (see shopify/README.md). Each coffee is a block with a product picked in the theme editor, so its
+  link, price and "Sold out" always match the shop.
+
+  Without JavaScript, with reduced motion or on a very short screen, it is a row you swipe.
+{%- endcomment -%}
+
+<script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+<script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
+
+<div
+  class="origins"
+  id="origins-{{ section.id }}"
+  data-coffee-origins
+  role="region"
+  aria-label="{{ section.settings.label | escape }}"
+  style="--origins-name: {{ section.settings.name_size }}px;"
+>
+  <div class="origins__track">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign coffee = block.settings.coffee
+        assign name = block.settings.name | default: coffee.title
+      -%}
+      <article
+        class="origins__panel"
+        id="origins-{{ section.id }}-{{ block.id }}"
+        tabindex="-1"
+        data-seed="{{ forloop.index | times: 10 | minus: 7 }}"
+        style="--origins-bg: {{ block.settings.background }}; --origins-fg: {{ block.settings.text }}; --origins-line: {{ block.settings.lines }};"
+        {{ block.shopify_attributes }}
+      >
+        <svg class="origins__hills" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+        <div class="origins__body">
+          <h2 class="origins__name">{{ name | escape }}</h2>
+          <dl class="origins__facts">
+            {%- if block.settings.region != blank -%}
+              <div><dt>{{ section.settings.region_label | escape }}</dt><dd><bdi>{{ block.settings.region | escape }}</bdi></dd></div>
+            {%- endif -%}
+            {%- if block.settings.altitude != blank -%}
+              <div><dt>{{ section.settings.altitude_label | escape }}</dt><dd><bdi>{{ block.settings.altitude | escape }}</bdi></dd></div>
+            {%- endif -%}
+            {%- if block.settings.cup != blank -%}
+              <div><dt>{{ section.settings.cup_label | escape }}</dt><dd><bdi>{{ block.settings.cup | escape }}</bdi></dd></div>
+            {%- endif -%}
+          </dl>
+          {%- if block.settings.note != blank -%}
+            <p class="origins__note"><bdi>{{ block.settings.note | escape }}</bdi></p>
+          {%- endif -%}
+          {%- if coffee != blank -%}
+            <p class="origins__buy">
+              <a href="{{ coffee.url }}">{{ section.settings.link_text | escape }}<span class="origins__hidden">: {{ name | escape }}</span></a>
+              {%- if coffee.available -%}
+                <span>{% if coffee.price_varies %}{{ section.settings.from_text | escape }} {% endif %}<bdi>{{ coffee.price_min | money }}</bdi></span>
+              {%- else -%}
+                <span>{{ section.settings.sold_out_text | escape }}</span>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <nav class="origins__meter" aria-label="{{ section.settings.label | escape }}">
+      <span class="origins__fill"></span>
+      <ol>
+        {%- for block in section.blocks -%}
+          <li><a href="#origins-{{ section.id }}-{{ block.id }}">{{ block.settings.name | default: block.settings.coffee.title | escape }}</a></li>
+        {%- endfor -%}
+      </ol>
+    </nav>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .origins {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .origins *,
+  .origins *::before {
+    box-sizing: border-box;
+  }
+
+  /* Themes set colours of their own on headings, text and lists. In here everything takes the coffee's. */
+  .origins :is(h2, p, dl, dt, dd, ol, li, a) {
+    color: inherit;
+  }
+
+  /* The plain version: a row that swipes, one coffee to a stop. */
+  .origins__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .origins__panel {
+    position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    min-height: min(100svh, 56rem);
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: var(--origins-bg);
+    color: var(--origins-fg);
+  }
+
+  /* A coffee takes focus only when its name has just been clicked, which brings it on screen. */
+  .origins__panel:focus {
+    outline: none;
+  }
+
+  .origins__hills {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .origins__hills path {
+    fill: none;
+    stroke: var(--origins-line);
+    stroke-width: 1.4;
+    stroke-opacity: 0.6;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The coffee's own colour, thick behind the small text and thinning out around it, so the hills never
+     run through the words. */
+  .origins__body {
+    position: relative;
+    align-self: flex-end;
+    width: 100%;
+    padding: 6rem clamp(1.25rem, 5vw, 4rem) 7.5rem;
+    background: radial-gradient(ellipse min(46rem, 120vw) 17rem at 18% calc(100% - 12rem), var(--origins-bg) 55%, transparent);
+  }
+
+  [dir="rtl"] .origins__body {
+    background: radial-gradient(ellipse min(46rem, 120vw) 17rem at 82% calc(100% - 12rem), var(--origins-bg) 55%, transparent);
+  }
+
+  .origins .origins__name {
+    margin: 0;
+    font-size: clamp(min(3rem, 16vw), 11vw, var(--origins-name));
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .origins__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 1.75rem 0 0;
+  }
+
+  .origins__facts dt {
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+
+  .origins__facts dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.25rem;
+  }
+
+  .origins .origins__note {
+    max-width: 34em;
+    margin: 1.25rem 0 0;
+  }
+
+  .origins .origins__buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    margin: 1rem 0 0;
+  }
+
+  .origins a {
+    text-underline-offset: 0.25em;
+  }
+
+  .origins a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .origins__buy a {
+    padding-block: 0.6rem;
+    font-weight: 600;
+  }
+
+  .origins__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Where you are, with every coffee's name as a link to it. Shown when the section is pinned. */
+  .origins__meter {
+    display: none;
+    position: absolute;
+    inset-inline: clamp(1.25rem, 5vw, 4rem);
+    bottom: 4.25rem;
+    height: 2px;
+    color: var(--origins-ink);
+  }
+
+  .origins__meter::before,
+  .origins__fill {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+  }
+
+  .origins__meter::before {
+    opacity: 0.3;
+  }
+
+  .origins__fill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  [dir="rtl"] .origins__fill {
+    transform-origin: right;
+  }
+
+  .origins__meter ol {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .origins__meter a {
+    display: block;
+    padding-block: 0.9rem;
+    text-decoration: none;
+  }
+
+  .origins__meter a:hover,
+  .origins__meter a[aria-current] {
+    text-decoration: underline;
+  }
+
+  /* Pinned: one screen tall, and the track moves sideways inside it. */
+  .origins.is-pinned,
+  .origins.is-pinned .origins__panel {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .origins.is-pinned .origins__track {
+    height: 100%;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+
+  .origins.is-pinned .origins__meter {
+    display: block;
+  }
+
+  @media (max-width: 749px) {
+    .origins__facts {
+      gap: 0.75rem 1.75rem;
+    }
+
+    .origins__facts dd {
+      font-size: 1.0625rem;
+    }
+
+    .origins__meter ol {
+      font-size: 0.75rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const running = new Map();
+
+    // Each coffee gets its own hills from a seed, so they look the same on every visit: one ridge,
+    // repeated downwards and a little flatter each time, like the lines on a contour map.
+    function drawHills(panel) {
+      const svg = panel.querySelector(".origins__hills");
+      if (svg.childElementCount) return;
+      let seed = Number(panel.dataset.seed);
+      const random = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      const ridge = [];
+      for (let x = -100; x <= 1700; x += 150) ridge.push([x, random() - 0.5]);
+      for (let i = 0; i < 14; i++) {
+        const points = ridge.map(([x, h]) => [x, 90 + i * 46 + h * (260 - i * 14) + (random() - 0.5) * 14]);
+        let d = `M ${points[0].join(" ")}`;
+        for (let p = 1; p < points.length - 1; p++) {
+          const [x, y] = points[p];
+          d += ` Q ${x} ${y} ${(x + points[p + 1][0]) / 2} ${(y + points[p + 1][1]) / 2}`;
+        }
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("pathLength", "1");
+        svg.append(path);
+      }
+    }
+
+    function start(root) {
+      if (running.has(root)) return;
+      const panels = [...root.querySelectorAll(".origins__panel")];
+      panels.forEach(drawHills);
+      const { gsap, ScrollTrigger } = window;
+      if (!gsap || !ScrollTrigger || panels.length < 2) return running.set(root, { stop() {}, show: swipeTo });
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Sizes in em follow the reader's own text size, so very large text gets the row that swipes.
+      const media = gsap.matchMedia();
+      const section = { stop: () => media.revert(), show: swipeTo };
+      running.set(root, section);
+
+      media.add("(prefers-reduced-motion: no-preference) and (min-height: 28em) and (min-width: 19em)", () => {
+        const track = root.querySelector(".origins__track");
+        const meter = root.querySelector(".origins__meter");
+        const fill = root.querySelector(".origins__fill");
+        const names = [...meter.querySelectorAll("a")];
+        const last = panels.length - 1;
+        const side = getComputedStyle(root).direction === "rtl" ? 1 : -1; // right-to-left shops slide the other way
+        const distance = () => last * root.clientWidth;
+        track.scrollLeft = 0;
+        root.classList.add("is-pinned");
+
+        // One short timeline per coffee: its hills draw themselves, then the text comes up.
+        const arrivals = panels.map((panel) =>
+          gsap
+            .timeline({ paused: true, defaults: { ease: "power2.out" } })
+            .fromTo(panel.querySelectorAll("path"), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.02 }, 0.1)
+            .from(panel.querySelector(".origins__body").children, { y: 46, opacity: 0, duration: 0.32, stagger: 0.07 }, 0.42),
+        );
+
+        let current = -1;
+        const place = () => {
+          const at = Math.abs(gsap.getProperty(track, "x")) / root.clientWidth; // 0 to last: which coffee is centred
+          arrivals.forEach((arrival, i) => i && arrival.progress(gsap.utils.clamp(0, 1, 1 - (i - at))));
+          panels.forEach((panel, i) => gsap.set(panel.querySelector("svg"), { xPercent: side * (i - at) * 11 }));
+          gsap.set(fill, { scaleX: at / last });
+          const nearest = Math.round(at);
+          if (nearest === current) return;
+          current = nearest;
+          meter.style.setProperty("--origins-ink", getComputedStyle(panels[current]).color);
+          names.forEach((name, i) => (i === current ? name.setAttribute("aria-current", "true") : name.removeAttribute("aria-current")));
+        };
+
+        const slide = gsap.to(track, {
+          x: () => side * distance(),
+          ease: "none",
+          onUpdate: place,
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onRefresh: place,
+          },
+        });
+        gsap.to(arrivals[0], { progress: 1, ease: "none", scrollTrigger: { trigger: root, start: "top 85%", end: "top 10%", scrub: true } });
+        place();
+
+        // The coffees sit side by side in a pinned box, so the browser can't scroll to one by itself.
+        section.show = (panel, behavior = "smooth") => {
+          const { start: from, end: to } = slide.scrollTrigger;
+          window.scrollTo({ top: Math.ceil(from + ((to - from) * panels.indexOf(panel)) / last), behavior });
+        };
+        const follow = (event) => {
+          const link = event.target.closest(".origins__meter a");
+          if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const panel = document.getElementById(link.hash.slice(1));
+          section.show(panel);
+          panel.focus({ preventScroll: true }); // the next Tab carries on from this coffee
+        };
+        const tabbed = (event) => event.target.matches(":focus-visible") && section.show(event.target.closest(".origins__panel"));
+        root.addEventListener("click", follow);
+        track.addEventListener("focusin", tabbed);
+
+        return () => {
+          root.removeEventListener("click", follow);
+          track.removeEventListener("focusin", tabbed);
+          root.classList.remove("is-pinned");
+          section.show = swipeTo;
+        };
+      });
+    }
+
+    function swipeTo(panel) {
+      panel.scrollIntoView({ inline: "start", block: "nearest" });
+    }
+
+    const each = (scope, run) => scope.querySelectorAll("[data-coffee-origins]").forEach(run);
+    const stop = (root) => {
+      running.get(root)?.stop();
+      running.delete(root);
+    };
+
+    if (document.readyState === "complete") each(document, start);
+    else for (const [on, event] of [[document, "DOMContentLoaded"], [window, "load"]]) on.addEventListener(event, () => each(document, start));
+
+    // A section just added in the theme editor arrives without running its script tags, so they are run here.
+    async function libraries(section) {
+      for (const name of ["gsap", "ScrollTrigger"]) {
+        const src = section.querySelector(`script[src*="${name}.min.js"]`)?.src;
+        if (window[name] || !src) continue;
+        await new Promise((done) => {
+          const script = Object.assign(document.createElement("script"), { src, onload: done, onerror: done });
+          document.head.append(script);
+        });
+      }
+    }
+
+    // The theme editor redraws a section after every change, and selecting a coffee in its sidebar shows it.
+    document.addEventListener("shopify:section:load", async (event) => {
+      await libraries(event.target);
+      each(event.target, start);
+    });
+    document.addEventListener("shopify:section:unload", (event) => each(event.target, stop));
+    document.addEventListener("shopify:block:select", (event) => {
+      if (event.target.matches(".origins__panel")) running.get(event.target.closest("[data-coffee-origins]"))?.show(event.target, "auto");
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Coffee origins",
+  "tag": "section",
+  "class": "section-coffee-origins",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "range", "id": "name_size", "label": "Largest name size", "min": 60, "max": 220, "step": 4, "unit": "px", "default": 160 },
+    { "type": "text", "id": "label", "label": "Section name for screen readers", "default": "Our coffees by origin" },
+    { "type": "header", "content": "Wording" },
+    { "type": "text", "id": "region_label", "label": "Region label", "default": "Region" },
+    { "type": "text", "id": "altitude_label", "label": "Altitude label", "default": "Altitude" },
+    { "type": "text", "id": "cup_label", "label": "Tasting notes label", "default": "In the cup" },
+    { "type": "text", "id": "link_text", "label": "Product link", "default": "See this coffee" },
+    { "type": "text", "id": "from_text", "label": "Before a price that varies", "default": "From" },
+    { "type": "text", "id": "sold_out_text", "label": "When sold out", "default": "Sold out" }
+  ],
+  "blocks": [
+    {
+      "type": "coffee",
+      "name": "Coffee",
+      "settings": [
+        { "type": "product", "id": "coffee", "label": "Product" },
+        { "type": "text", "id": "name", "label": "Name", "info": "Leave empty to use the product's title.", "default": "Yirgacheffe" },
+        { "type": "text", "id": "region", "label": "Region" },
+        { "type": "text", "id": "altitude", "label": "Altitude" },
+        { "type": "text", "id": "cup", "label": "Tasting notes" },
+        { "type": "text", "id": "note", "label": "One sentence about it" },
+        { "type": "color", "id": "background", "label": "Background", "default": "#1f3b2d" },
+        { "type": "color", "id": "text", "label": "Text", "default": "#e8efe6" },
+        { "type": "color", "id": "lines", "label": "Hills", "default": "#6f9a7c" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coffee origins",
+      "blocks": [
+        { "type": "coffee", "settings": { "name": "Yirgacheffe", "region": "Gedeo, Ethiopia" } },
+        { "type": "coffee", "settings": { "name": "Guji", "region": "Oromia, Ethiopia", "background": "#27445c", "text": "#e9eff4", "lines": "#7ea3bf" } },
+        { "type": "coffee", "settings": { "name": "Sidama", "region": "Sidama, Ethiopia", "background": "#5b2a24", "text": "#f3e7e2", "lines": "#b0776b" } },
+        { "type": "coffee", "settings": { "name": "Harar", "region": "Eastern highlands, Ethiopia", "background": "#c39a55", "text": "#1d1a12", "lines": "#8a6a33" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
