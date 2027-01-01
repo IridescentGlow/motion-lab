@@ -301,12 +301,28 @@
   }
 
   @media (max-width: 749px) {
+    /* A plain list: every label on one side, every value on the other. */
     .origins__facts {
-      gap: 0.75rem 1.75rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: 0.45rem 1.1rem;
+      margin-top: 1.25rem;
+    }
+
+    .origins__facts > div {
+      display: contents;
     }
 
     .origins__facts dd {
-      font-size: 1.0625rem;
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    /* The list is taller than the row it replaces, so the hills thin out above all of it. */
+    .origins .origins__body {
+      background: linear-gradient(to top, var(--origins-bg) calc(100% - 9rem), transparent);
     }
 
     .origins__meter ol {
