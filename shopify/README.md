@@ -15,9 +15,10 @@ It takes the theme's own fonts. Every coffee has its own name, region, altitude,
 ## What it does when
 
 - **On a phone or a desktop:** the section holds still while its coffees slide past, one screen each. The names along the bottom, the Tab key and the theme editor's sidebar all go to the right coffee.
+- **In a theme that scrolls a box inside the page**, as Shopify's Horizon themes do on wide screens: it finds that box and follows it, also when the window is resized from one kind to the other.
 - **In a right-to-left shop:** it slides the other way, and altitudes and prices keep their own reading direction.
 - **With reduced motion, on a very short screen, or if a script doesn't load:** it's a row you swipe, with every word and link in place.
 
 ## How it was checked
 
-Shopify's own theme checker finds nothing to report. `node shopify/preview.mjs` renders the section with made-up products inside a plain stand-in theme, and there it was tested by scroll, click and keyboard at three screen sizes, in both reading directions, with the theme editor's events and with axe-core. It has not been run in a live shop yet, so try it on a copy of your theme first.
+Shopify's own theme checker finds nothing to report. `node shopify/preview.mjs` renders the section with made-up products inside a plain stand-in theme, and there it was tested by scroll, click and keyboard at three screen sizes, in both reading directions, in a page that scrolls by itself and one that scrolls a box, with the theme editor's events and with axe-core. A version made to order from it has been live in a coffee roaster's shop, on Horizon 4.2, since 1 January 2027. This file itself has not been run in a live shop yet, so try it on a copy of your theme first.

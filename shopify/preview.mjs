@@ -1,5 +1,5 @@
 // Renders the section outside Shopify, with made-up products, to look at it and test it:
-//   node shopify/preview.mjs            writes shopify/.preview/index.html, rtl.html and plain.html
+//   node shopify/preview.mjs            writes index.html, rtl.html, wrapper.html and others to shopify/.preview
 //   npx vite preview --outDir shopify/.preview
 // It stands in for the parts of Shopify the section uses. It is not a substitute for a test theme.
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -56,7 +56,8 @@ function section(id, blocks = schema.presets[0].blocks) {
 }
 
 // A stand-in theme: a header that sticks, and heading and list styles of its own, which the section has to live with.
-const page = (body, { dir = "ltr", script = true } = {}) => `<!doctype html>
+// With `wrapper`, wide screens scroll a box inside the page instead of the page itself, as Shopify's Horizon themes do.
+const page = (body, { dir = "ltr", script = true, wrapper = false } = {}) => `<!doctype html>
 <html lang="en" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Coffee origins section, preview</title>
@@ -65,10 +66,11 @@ const page = (body, { dir = "ltr", script = true } = {}) => `<!doctype html>
   h1, h2 { font-weight: 500; color: #222; }
   p, li { color: #444; }
   .theme { padding: 4rem 2rem; min-height: 70vh; }
+  ${wrapper ? "@media (min-width: 990px) { html, body { height: 100%; overflow: hidden; } .page-wrapper { height: 100dvh; overflow-y: auto; } }" : ""}
 </style><style>${inside("stylesheet")}</style></head>
-<body><div class="theme"><h1>The shop's own page above</h1><p>Its usual sections.</p></div>
+<body><div class="page-wrapper"><div class="theme"><h1>The shop's own page above</h1><p>Its usual sections.</p></div>
 ${body}
-<div class="theme"><h2>The shop's own page below</h2><p>More of its usual sections. <a href="#top">Back to the top</a></p></div>
+<div class="theme"><h2>The shop's own page below</h2><p>More of its usual sections. <a href="#top">Back to the top</a></p></div></div>
 ${script ? `<script>${inside("javascript")}</script>` : ""}</body></html>`;
 
 mkdirSync(out, { recursive: true });
@@ -79,6 +81,7 @@ const one = await render("one");
 const files = {
   "index.html": page(one),
   "rtl.html": page(one, { dir: "rtl" }),
+  "wrapper.html": page(one, { wrapper: true }),
   "plain.html": page(one.replace(/<script[^>]*><\/script>/g, ""), { script: false }),
   "two.html": page(one + `<div class="theme"><p>Between two of them.</p></div>` + (await render("two", schema.presets[0].blocks.slice(0, 2)))),
 };

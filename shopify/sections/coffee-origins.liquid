@@ -11,6 +11,7 @@
 <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
 <script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
 
+<div class="origins-run">
 <div
   class="origins"
   id="origins-{{ section.id }}"
@@ -75,6 +76,7 @@
       </ol>
     </nav>
   {%- endif -%}
+</div>
 </div>
 
 {% stylesheet %}
@@ -280,6 +282,13 @@
     display: block;
   }
 
+  /* Some themes (Shopify's Horizon among them) scroll a box inside the page on wide screens. There the section
+     sticks by itself while its run, as long as all its coffees, goes past. */
+  .origins.is-sticky {
+    position: sticky;
+    top: 0;
+  }
+
   @media (max-width: 749px) {
     .origins__facts {
       gap: 0.75rem 1.75rem;
@@ -325,6 +334,14 @@
       }
     }
 
+    // The box the page scrolls in, if the theme has one. Without it, the window scrolls.
+    function scrollBox(root) {
+      for (let box = root.parentElement; box && box !== document.body; box = box.parentElement) {
+        if (box.scrollHeight > box.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(box).overflowY)) return box;
+      }
+      return null;
+    }
+
     function start(root) {
       if (running.has(root)) return;
       const panels = [...root.querySelectorAll(".origins__panel")];
@@ -337,6 +354,19 @@
       const media = gsap.matchMedia();
       const section = { stop: () => media.revert(), show: swipeTo };
       running.set(root, section);
+      const run = root.parentElement;
+      const box = scrollBox(root);
+
+      // A theme can change what scrolls when the window is resized, and then the section starts over.
+      const rebox = () => scrollBox(root) !== box && (stop(root), start(root));
+      const resized = gsap.delayedCall(0.25, rebox).pause();
+      const onResize = () => resized.restart(true);
+      addEventListener("resize", onResize);
+      section.stop = () => {
+        removeEventListener("resize", onResize);
+        resized.kill();
+        media.revert();
+      };
 
       media.add("(prefers-reduced-motion: no-preference) and (min-height: 28em) and (min-width: 19em)", () => {
         const track = root.querySelector(".origins__track");
@@ -346,8 +376,12 @@
         const last = panels.length - 1;
         const side = getComputedStyle(root).direction === "rtl" ? 1 : -1; // right-to-left shops slide the other way
         const distance = () => last * root.clientWidth;
+        const lengthen = () => box && (run.style.height = `${root.offsetHeight + distance()}px`);
         track.scrollLeft = 0;
         root.classList.add("is-pinned");
+        root.classList.toggle("is-sticky", Boolean(box));
+        lengthen();
+        ScrollTrigger.addEventListener("refreshInit", lengthen);
 
         // One short timeline per coffee: its hills draw themselves, then the text comes up.
         const arrivals = panels.map((panel) =>
@@ -375,23 +409,24 @@
           ease: "none",
           onUpdate: place,
           scrollTrigger: {
-            trigger: root,
+            trigger: box ? run : root,
+            scroller: box || window,
             start: "top top",
             end: () => `+=${distance()}`,
-            pin: true,
+            pin: !box,
             scrub: 0.6,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onRefresh: place,
           },
         });
-        gsap.to(arrivals[0], { progress: 1, ease: "none", scrollTrigger: { trigger: root, start: "top 85%", end: "top 10%", scrub: true } });
+        gsap.to(arrivals[0], { progress: 1, ease: "none", scrollTrigger: { trigger: box ? run : root, scroller: box || window, start: "top 85%", end: "top 10%", scrub: true } });
         place();
 
-        // The coffees sit side by side in a pinned box, so the browser can't scroll to one by itself.
+        // The coffees sit side by side in a box that holds still, so the browser can't scroll to one by itself.
         section.show = (panel, behavior = "smooth") => {
           const { start: from, end: to } = slide.scrollTrigger;
-          window.scrollTo({ top: Math.ceil(from + ((to - from) * panels.indexOf(panel)) / last), behavior });
+          (box || window).scrollTo({ top: Math.ceil(from + ((to - from) * panels.indexOf(panel)) / last), behavior });
         };
         const follow = (event) => {
           const link = event.target.closest(".origins__meter a");
@@ -408,7 +443,9 @@
         return () => {
           root.removeEventListener("click", follow);
           track.removeEventListener("focusin", tabbed);
-          root.classList.remove("is-pinned");
+          ScrollTrigger.removeEventListener("refreshInit", lengthen);
+          root.classList.remove("is-pinned", "is-sticky");
+          run.style.height = "";
           section.show = swipeTo;
         };
       });
