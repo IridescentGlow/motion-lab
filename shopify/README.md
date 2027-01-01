@@ -10,7 +10,7 @@ Work on a copy of the theme (Online Store > Themes > Duplicate), then in Edit co
 2. Put `gsap.min.js` and `ScrollTrigger.min.js` into its `assets` folder. Both come from the [`gsap` package](https://www.npmjs.com/package/gsap), under GSAP's own free licence.
 3. In the theme editor, choose Add section > Coffee origins, and pick a product for each coffee.
 
-It takes the theme's own fonts. Every coffee has its own name, region, altitude, tasting notes, sentence and three colours, and all the labels can be reworded or translated in the section's settings.
+It takes the theme's own fonts. Every coffee has its own name, region, process, altitude, variety, tasting notes, sentence and three colours. Leave one empty and its label goes too. All the labels can be reworded or translated in the section's settings.
 
 ## What it does when
 

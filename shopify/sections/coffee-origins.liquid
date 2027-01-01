@@ -41,11 +41,17 @@
             {%- if block.settings.region != blank -%}
               <div><dt>{{ section.settings.region_label | escape }}</dt><dd><bdi>{{ block.settings.region | escape }}</bdi></dd></div>
             {%- endif -%}
+            {%- if block.settings.process != blank -%}
+              <div><dt>{{ section.settings.process_label | escape }}</dt><dd><bdi>{{ block.settings.process | escape }}</bdi></dd></div>
+            {%- endif -%}
             {%- if block.settings.altitude != blank -%}
               <div><dt>{{ section.settings.altitude_label | escape }}</dt><dd><bdi>{{ block.settings.altitude | escape }}</bdi></dd></div>
             {%- endif -%}
+            {%- if block.settings.variety != blank -%}
+              <div><dt>{{ section.settings.variety_label | escape }}</dt><dd><bdi>{{ block.settings.variety | escape }}</bdi></dd></div>
+            {%- endif -%}
             {%- if block.settings.cup != blank -%}
-              <div><dt>{{ section.settings.cup_label | escape }}</dt><dd><bdi>{{ block.settings.cup | escape }}</bdi></dd></div>
+              <div class="origins__cup"><dt>{{ section.settings.cup_label | escape }}</dt><dd><bdi>{{ block.settings.cup | escape }}</bdi></dd></div>
             {%- endif -%}
           </dl>
           {%- if block.settings.note != blank -%}
@@ -162,6 +168,11 @@
     flex-wrap: wrap;
     gap: 1rem 3rem;
     margin: 1.75rem 0 0;
+  }
+
+  /* The tasting notes are the longest fact, so they get a line of their own under the short ones. */
+  .origins__cup {
+    flex: 0 0 100%;
   }
 
   .origins__facts dt {
@@ -500,7 +511,9 @@
     { "type": "text", "id": "label", "label": "Section name for screen readers", "default": "Our coffees by origin" },
     { "type": "header", "content": "Wording" },
     { "type": "text", "id": "region_label", "label": "Region label", "default": "Region" },
+    { "type": "text", "id": "process_label", "label": "Process label", "default": "Process" },
     { "type": "text", "id": "altitude_label", "label": "Altitude label", "default": "Altitude" },
+    { "type": "text", "id": "variety_label", "label": "Variety label", "default": "Variety" },
     { "type": "text", "id": "cup_label", "label": "Tasting notes label", "default": "In the cup" },
     { "type": "text", "id": "link_text", "label": "Product link", "default": "See this coffee" },
     { "type": "text", "id": "from_text", "label": "Before a price that varies", "default": "From" },
@@ -514,7 +527,9 @@
         { "type": "product", "id": "coffee", "label": "Product" },
         { "type": "text", "id": "name", "label": "Name", "info": "Leave empty to use the product's title.", "default": "Yirgacheffe" },
         { "type": "text", "id": "region", "label": "Region" },
+        { "type": "text", "id": "process", "label": "Process", "info": "Washed, natural, honey..." },
         { "type": "text", "id": "altitude", "label": "Altitude" },
+        { "type": "text", "id": "variety", "label": "Variety" },
         { "type": "text", "id": "cup", "label": "Tasting notes" },
         { "type": "text", "id": "note", "label": "One sentence about it" },
         { "type": "color", "id": "background", "label": "Background", "default": "#1f3b2d" },

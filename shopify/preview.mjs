@@ -34,9 +34,9 @@ const product = (title, price, more) => ({
 });
 
 const english = [
-  [product("Yirgacheffe", 6500, { price_varies: true }), { altitude: "1,750–2,200 m", cup: "Jasmine, bergamot, lemon", note: "Small family plots in the Gedeo hills, picked ripe and washed the same day." }],
-  [product("Guji", 7200), { altitude: "1,800–2,300 m", cup: "Blueberry, peach, cacao", note: "Cherries dry whole on raised beds for three weeks." }],
-  [product("Sidama", 6000, { available: false }), { altitude: "1,500–2,200 m", cup: "Stone fruit, black tea, brown sugar", note: "Red volcanic soil and long, cool nights." }],
+  [product("Yirgacheffe", 6500, { price_varies: true }), { process: "Washed", altitude: "1,750–2,200 m", variety: "Heirloom", cup: "Jasmine, bergamot, lemon", note: "Small family plots in the Gedeo hills, picked ripe and washed the same day." }],
+  [product("Guji", 7200), { process: "Natural", altitude: "1,800–2,300 m", variety: "74110, 74112", cup: "Blueberry, peach, cacao", note: "Cherries dry whole on raised beds for three weeks." }],
+  [product("Sidama", 6000, { available: false }), { process: "Washed", altitude: "1,500–2,200 m", cup: "Stone fruit, black tea, brown sugar", note: "Red volcanic soil and long, cool nights." }],
   [null, { altitude: "1,500–2,100 m", cup: "Blueberry, mocha, cardamom", note: "No product picked yet: the panel shows its words and leaves out the link." }],
 ];
 
